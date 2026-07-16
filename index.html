@@ -27,6 +27,7 @@
     --bg-page:#0B1F1B;
     --muted:#7C938F;
     --mint:#BFE9DD;
+    --danger:#FF6B6B;
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
@@ -41,6 +42,8 @@
     -webkit-overflow-scrolling:touch;
   }
   body.locked{ overflow:hidden; height:100dvh; }
+  body.sheet-locked{ overflow:hidden; height:100dvh; }
+  button{ cursor:pointer; -webkit-appearance:none; appearance:none; }
   .app{
     max-width:480px;
     margin:0 auto;
@@ -55,34 +58,72 @@
     position:fixed; inset:0; z-index:999;
     max-width:480px; margin:0 auto;
     display:flex; flex-direction:column; align-items:center;
-    padding:calc(var(--safe-t) + 48px) 28px calc(var(--safe-b) + 28px);
+    padding:calc(var(--safe-t) + 36px) 28px calc(var(--safe-b) + 24px);
     background:
       radial-gradient(circle at 20% -10%, rgba(72,170,163,0.5) 0%, transparent 50%),
       radial-gradient(circle at 110% 15%, rgba(191,233,221,0.22) 0%, transparent 45%),
       linear-gradient(165deg, #00352B 0%, #002220 55%, #00120E 100%);
     transition:opacity .45s ease, transform .45s cubic-bezier(.4,0,.2,1);
+    overflow:hidden;
   }
   .lock-screen.unlocked{
     opacity:0; transform:scale(1.04);
     pointer-events:none;
   }
-  .lock-logo{
-    width:64px; height:64px; border-radius:20px;
-    background:linear-gradient(150deg,#00A187,#00725E 60%,#00120E);
-    display:flex; align-items:center; justify-content:center;
-    color:white; font-weight:800; font-size:26px;
-    box-shadow:0 14px 26px -10px rgba(0,114,94,0.6);
-    margin-top:24px;
+  .lock-orb{ position:absolute; border-radius:50%; filter:blur(42px); pointer-events:none; animation:lockDrift 16s ease-in-out infinite; }
+  .lock-orb.o1{ width:230px; height:230px; top:-70px; left:-50px; background:radial-gradient(circle, rgba(72,170,163,0.5), transparent 70%); animation-delay:0s; }
+  .lock-orb.o2{ width:270px; height:270px; bottom:-90px; right:-70px; background:radial-gradient(circle, rgba(0,161,135,0.4), transparent 70%); animation-delay:-6s; }
+  .lock-orb.o3{ width:180px; height:180px; top:38%; right:-80px; background:radial-gradient(circle, rgba(191,233,221,0.22), transparent 70%); animation-delay:-3s; }
+  @keyframes lockDrift{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(16px,-20px) scale(1.08); }
   }
-  .lock-title{ color:var(--white); font-size:19px; font-weight:800; margin-top:18px; letter-spacing:-0.2px; }
-  .lock-sub{ color:rgba(255,255,255,0.5); font-size:12.5px; font-weight:600; margin-top:6px; }
+
+  .lock-time-row{
+    position:relative; z-index:1;
+    display:flex; align-items:center; gap:6px;
+    color:rgba(255,255,255,0.6); font-size:11.5px; font-weight:700; letter-spacing:0.3px;
+    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12);
+    padding:7px 14px; border-radius:20px; backdrop-filter:blur(8px);
+    text-transform:capitalize;
+  }
+
+  .lock-logo-ring{ position:relative; z-index:1; width:72px; height:72px; display:flex; align-items:center; justify-content:center; margin-top:22px; }
+  .lock-logo-ring::before{
+    content:''; position:absolute; inset:-7px; border-radius:26px;
+    background:conic-gradient(from 0deg, rgba(72,170,163,0.65), rgba(0,34,32,0.05) 40%, rgba(72,170,163,0.65));
+    filter:blur(5px); opacity:0.85; animation:lockSpin 7s linear infinite;
+  }
+  @keyframes lockSpin{ to{ transform:rotate(360deg); } }
+  .lock-logo{
+    position:relative; width:64px; height:64px; border-radius:21px;
+    background:linear-gradient(150deg,#00C79F,#00725E 55%,#00120E);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 16px 28px -10px rgba(0,114,94,0.7), inset 0 1px 0 rgba(255,255,255,0.25);
+    z-index:1;
+  }
+
+  .lock-avatar-wrap{ position:relative; z-index:1; width:60px; height:60px; margin-top:18px; }
+  .lock-avatar-wrap::before{
+    content:''; position:absolute; inset:-4px; border-radius:50%;
+    background:conic-gradient(from 90deg, #48AAA3, #00A187, #BFE9DD, #48AAA3);
+    animation:lockSpin 5.5s linear infinite;
+  }
   .lock-avatar{
-    width:56px; height:56px; border-radius:50%; overflow:hidden; margin-top:22px;
-    border:2px solid rgba(255,255,255,0.3); box-shadow:0 6px 16px rgba(0,0,0,0.35);
+    position:relative; width:60px; height:60px; border-radius:50%; overflow:hidden;
+    border:3px solid #00352B; box-shadow:0 8px 18px rgba(0,0,0,0.4); z-index:1;
   }
   .lock-avatar img{ width:100%; height:100%; object-fit:cover; }
 
-  .pin-dots{ display:flex; gap:16px; margin:34px 0 8px; }
+  .lock-title{ position:relative; z-index:1; color:var(--white); font-size:20px; font-weight:800; margin-top:18px; letter-spacing:-0.3px; }
+  .lock-sub{ position:relative; z-index:1; color:rgba(255,255,255,0.5); font-size:12.5px; font-weight:600; margin-top:5px; }
+
+  .pin-capsule{
+    position:relative; z-index:1;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px); padding:16px 26px; border-radius:24px; margin-top:26px;
+  }
+  .pin-dots{ display:flex; gap:16px; }
   .pin-dots.shake{ animation:shake .4s ease; }
   @keyframes shake{
     10%,90%{ transform:translateX(-6px); }
@@ -91,21 +132,28 @@
     40%,60%{ transform:translateX(10px); }
   }
   .pin-dot{
-    width:14px; height:14px; border-radius:50%;
+    width:12px; height:12px; border-radius:50%;
     border:2px solid rgba(255,255,255,0.35);
     background:transparent;
-    transition:background .15s ease, transform .15s ease, border-color .15s ease;
+    transition:background .15s ease, transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
-  .pin-dot.filled{ background:var(--white); border-color:var(--white); transform:scale(1.1); }
-  .pin-dot.err{ background:#FF6B6B; border-color:#FF6B6B; }
+  .pin-dot.filled{ background:var(--white); border-color:var(--white); transform:scale(1.15); box-shadow:0 0 10px rgba(191,233,221,0.7); }
+  .pin-dot.err{ background:#FF6B6B; border-color:#FF6B6B; box-shadow:0 0 10px rgba(255,107,107,0.6); }
 
-  .lock-error{ color:#FF9B9B; font-size:12px; font-weight:700; height:16px; margin-bottom:10px; opacity:0; transition:opacity .2s ease; }
+  .lock-error-wrap{ position:relative; z-index:1; height:34px; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  .lock-error{
+    display:inline-flex; align-items:center; gap:5px;
+    color:#FF9B9B; font-size:11.5px; font-weight:700;
+    background:rgba(255,107,107,0.14); padding:6px 13px; border-radius:12px;
+    opacity:0; transition:opacity .2s ease;
+  }
   .lock-error.show{ opacity:1; }
 
+  .lock-bottom{ position:relative; z-index:1; margin-top:auto; width:100%; display:flex; flex-direction:column; align-items:center; }
+
   .numpad-lock{
-    margin-top:auto;
     display:grid; grid-template-columns:repeat(3,1fr);
-    gap:18px; width:100%; max-width:300px;
+    gap:16px; width:100%; max-width:300px;
   }
   .numpad-lock button{
     aspect-ratio:1; border-radius:50%;
@@ -113,12 +161,36 @@
     border:1px solid rgba(255,255,255,0.14);
     backdrop-filter:blur(10px);
     color:var(--white); font-family:inherit;
-    font-size:24px; font-weight:600;
-    display:flex; align-items:center; justify-content:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
     transition:transform .12s cubic-bezier(.34,1.56,.64,1), background .15s ease;
   }
+  .numpad-lock button .num{ font-size:23px; font-weight:600; line-height:1; }
+  .numpad-lock button .letters{ font-size:8px; font-weight:700; letter-spacing:1.5px; color:rgba(255,255,255,0.4); }
   .numpad-lock button:active{ transform:scale(0.9); background:rgba(255,255,255,0.2); }
   .numpad-lock button.ghost{ background:transparent; border:none; }
+
+  .faceid-wrap{ display:flex; flex-direction:column; align-items:center; gap:9px; margin-top:22px; }
+  .faceid-wrap:active .faceid-circle{ transform:scale(0.92); }
+  .faceid-circle{
+    position:relative; width:50px; height:50px; border-radius:50%;
+    background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.22);
+    backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .faceid-circle::after{
+    content:''; position:absolute; inset:-6px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.16);
+    animation:faceidPulse 2.4s ease-out infinite;
+  }
+  @keyframes faceidPulse{
+    0%{ transform:scale(0.88); opacity:0.9; }
+    100%{ transform:scale(1.35); opacity:0; }
+  }
+  .faceid-circle.scanning{ background:rgba(72,170,163,0.18); }
+  .faceid-circle.scanning::after{ animation-duration:0.9s; border-color:rgba(72,170,163,0.7); }
+  .faceid-circle.success{ background:linear-gradient(135deg,#00C79F,#00725E); border-color:transparent; }
+  .faceid-circle.success::after{ display:none; }
+  .faceid-label{ color:rgba(255,255,255,0.55); font-size:11px; font-weight:700; letter-spacing:0.2px; }
 
   @keyframes floatUp{
     from{ opacity:0; transform:translateY(14px); }
@@ -167,6 +239,7 @@
     overflow:hidden; flex-shrink:0;
     border:2px solid rgba(255,255,255,0.35);
     box-shadow:0 4px 14px rgba(0,0,0,0.35);
+    padding:0;
   }
   .avatar img{ width:100%; height:100%; object-fit:cover; }
   .bell-btn{
@@ -177,7 +250,8 @@
     display:flex; align-items:center; justify-content:center;
     position:relative; flex-shrink:0;
   }
-  .bell-dot{ position:absolute; top:11px; right:12px; width:7px; height:7px; border-radius:50%; background:#FF6B6B; border:1.5px solid #002220; box-shadow:0 0 0 2px rgba(255,107,107,0.25); }
+  .bell-dot{ position:absolute; top:11px; right:12px; width:7px; height:7px; border-radius:50%; background:#FF6B6B; border:1.5px solid #002220; box-shadow:0 0 0 2px rgba(255,107,107,0.25); transition:opacity .2s ease; }
+  .bell-dot.hidden{ opacity:0; }
 
   .balance-label{ font-size:12.5px; color:rgba(255,255,255,0.55); font-weight:600; letter-spacing:0.2px; }
   .balance-amount{ display:flex; align-items:center; gap:10px; margin-top:6px; }
@@ -186,7 +260,7 @@
     background:linear-gradient(120deg,#FFFFFF 20%, #CFEFE8 100%);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .eye-btn{ opacity:0.6; cursor:pointer; padding:4px; }
+  .eye-btn{ opacity:0.6; padding:4px; background:none; border:none; }
   .eye-btn svg path{ stroke:rgba(255,255,255,0.8) !important; }
 
   .balance-actions{ display:flex; gap:12px; margin-top:22px; }
@@ -201,6 +275,7 @@
     flex:1;
     justify-content:center;
     transition:transform .15s ease, background .2s ease;
+    font-family:inherit;
   }
   .round-action:active{ transform:scale(0.96); background:rgba(255,255,255,0.2); }
   .round-action .circle{
@@ -210,7 +285,7 @@
     flex-shrink:0;
   }
 
-  /* ---------- Card carousel (overlaps hero + sheet) ---------- */
+  /* ---------- Card carousel ---------- */
   .card-carousel{
     display:flex; gap:14px; overflow-x:auto;
     padding:22px 22px 10px;
@@ -230,9 +305,12 @@
     overflow:hidden;
     box-shadow:0 24px 40px -14px rgba(0,10,8,0.55), 0 2px 0 rgba(255,255,255,0.06) inset;
     border:1px solid rgba(255,255,255,0.08);
+    font-family:inherit;
+    text-align:left;
   }
   .visa-card.teal{ background:linear-gradient(135deg,#00A187 0%, #00725E 45%, #002220 100%); }
   .visa-card.black{ background:linear-gradient(135deg,#2a2a2a 0%, #0a0a0a 100%); }
+  .visa-card.gold{ background:linear-gradient(135deg,#D8B95E 0%, #8a6d1f 55%, #33280c 100%); }
   .visa-card::before{
     content:'';
     position:absolute; inset:0;
@@ -256,15 +334,30 @@
   .visa-card .bottom-row{ display:flex; justify-content:space-between; align-items:flex-end; }
   .visa-card .holder{ font-size:13px; font-weight:700; }
   .visa-card .visa-logo{ font-style:italic; font-weight:800; font-size:16px; letter-spacing:1px; }
+  .visa-card .frozen-badge{
+    position:absolute; top:16px; right:18px; z-index:3;
+    background:rgba(255,255,255,0.16); backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.3); border-radius:20px;
+    padding:5px 11px; font-size:10px; font-weight:800; letter-spacing:0.3px;
+    display:flex; align-items:center; gap:5px;
+  }
   .dots{ display:flex; justify-content:center; gap:6px; padding-bottom:8px; }
   .dots span{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.25); transition:.25s; }
   .dots span.on{ background:var(--white); width:18px; border-radius:4px; }
+  .add-card-btn{
+    flex:0 0 87%; aspect-ratio:1.72; border-radius:22px;
+    border:2px dashed #D8E6E3; scroll-snap-align:start;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    color:var(--muted); font-weight:700; font-size:12.5px; background:#F8FBFA;
+    font-family:inherit;
+  }
+  .add-card-btn:active{ transform:scale(0.98); }
 
   /* ---------- Sheet (white rounded body) ---------- */
   .sheet{
     background:var(--white);
     border-radius:32px 32px 0 0;
-    padding:78px 22px calc(var(--safe-b) + 40px);
+    padding:78px 22px calc(var(--safe-b) + 118px);
     position:relative;
     z-index:3;
   }
@@ -281,9 +374,11 @@
     display:flex; align-items:center; justify-content:center;
     box-shadow:0 10px 18px -8px rgba(0,114,94,0.55);
     transition:transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+    position:relative;
   }
   .quick-item:active .circle{ transform:scale(0.9) translateY(1px); box-shadow:0 4px 10px -4px rgba(0,114,94,0.55); }
   .quick-item span{ font-size:10.5px; color:var(--midnight-teal); font-weight:700; text-align:center; letter-spacing:0.1px; }
+  .quick-item .mini-dot{ position:absolute; top:-2px; right:-2px; width:9px; height:9px; border-radius:50%; background:#00A187; border:2px solid #fff; }
 
   /* ---------- Analytics ---------- */
   .analytics-card{
@@ -300,12 +395,15 @@
     font-size:11.5px; color:var(--teal-green); font-weight:700;
     display:flex; align-items:center; gap:4px; text-transform:capitalize;
     background:#E4F4F0; padding:6px 12px; border-radius:20px;
+    border:none; font-family:inherit;
   }
   .donut-row{ display:flex; align-items:center; gap:18px; }
   .donut-total{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
   .donut-total .v{ font-size:14px; font-weight:800; }
   .donut-total .l{ font-size:8.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-top:1px; }
   .donut-wrap{ position:relative; width:112px; height:112px; flex-shrink:0; filter:drop-shadow(0 6px 14px rgba(0,60,45,0.18)); }
+  .donut-ring{ width:112px; height:112px; border-radius:50%; }
+  .donut-hole{ position:absolute; inset:15px; border-radius:50%; background:#F8FCFB; }
   .legend{ flex:1; display:flex; flex-direction:column; gap:13px; min-width:0; }
   .legend-row{ display:flex; align-items:center; justify-content:space-between; font-size:12px; gap:8px; }
   .legend-left{ display:flex; align-items:center; gap:9px; min-width:0; }
@@ -313,11 +411,12 @@
   .legend-name{ font-weight:700; white-space:nowrap; }
   .legend-amt{ color:var(--muted); font-size:10.5px; font-weight:500; }
   .legend-pct{ font-weight:800; }
+  .empty-state{ text-align:center; padding:30px 10px; color:var(--muted); font-size:12.5px; font-weight:600; }
 
   /* ---------- Transactions ---------- */
   .section-head{ display:flex; justify-content:space-between; align-items:center; margin:30px 0 4px; }
   .section-head h3{ font-size:16px; font-weight:800; letter-spacing:-0.2px; }
-  .section-head .see-all{ font-size:12px; color:var(--teal-green); font-weight:700; }
+  .section-head .see-all{ font-size:12px; color:var(--teal-green); font-weight:700; background:none; border:none; font-family:inherit; }
   .segmented{
     display:flex; background:#F0F4F3; border-radius:16px; padding:5px; margin:14px 0 18px;
     position:relative;
@@ -343,6 +442,7 @@
     display:flex; align-items:center; justify-content:space-between;
     padding:11px 10px; border-radius:16px; margin:0 -10px;
     transition:background .15s ease;
+    width:100%; border:none; background:none; font-family:inherit; text-align:left;
   }
   .tx-row:active{ background:#F5F9F8; }
   .tx-left{ display:flex; align-items:center; gap:13px; min-width:0; }
@@ -367,45 +467,206 @@
   .tx-cat{ font-size:10.5px; color:var(--muted); margin-top:2px; font-weight:500; }
 
   footer.credit{ text-align:center; font-size:10.5px; color:var(--pale); margin-top:30px; font-weight:600; letter-spacing:0.3px; }
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav{
+    position:fixed; left:0; right:0; bottom:0; max-width:480px; margin:0 auto;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(18px);
+    border-top:1px solid #EEF3F1;
+    display:flex; padding:10px 8px calc(var(--safe-b) + 8px);
+    z-index:400;
+  }
+  .nav-item{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+    background:none; border:none; font-family:inherit; color:var(--muted);
+    padding:6px 2px;
+  }
+  .nav-item.active{ color:var(--teal-green); }
+  .nav-item span{ font-size:10px; font-weight:700; }
+  .nav-item:active{ transform:scale(0.92); }
+
+  /* ---------- Sheet overlay (modals) ---------- */
+  .sheet-overlay{ position:fixed; inset:0; z-index:600; max-width:480px; margin:0 auto; pointer-events:none; }
+  .sheet-overlay.open{ pointer-events:auto; }
+  .sheet-backdrop{ position:absolute; inset:0; background:rgba(0,20,16,0); transition:background .3s ease; }
+  .sheet-overlay.open .sheet-backdrop{ background:rgba(0,20,16,0.5); }
+  .sheet-panel{
+    position:absolute; left:0; right:0; bottom:0; max-height:90%;
+    background:#fff; border-radius:26px 26px 0 0;
+    transform:translateY(100%); transition:transform .38s cubic-bezier(.16,1,.3,1);
+    display:flex; flex-direction:column;
+    box-shadow:0 -10px 40px rgba(0,20,16,.25);
+  }
+  .sheet-overlay.open .sheet-panel{ transform:translateY(0); }
+  .sheet-handle{ width:36px; height:4px; border-radius:3px; background:#E2ECEA; margin:10px auto 0; flex-shrink:0; }
+  .sheet-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 20px 4px; flex-shrink:0; }
+  .sheet-head h2{ font-size:17px; font-weight:800; letter-spacing:-0.2px; }
+  .sheet-close{ width:32px; height:32px; border-radius:50%; background:#F0F4F3; display:flex; align-items:center; justify-content:center; border:none; flex-shrink:0; }
+  .sheet-close:active{ transform:scale(0.9); }
+  .sheet-body{ padding:8px 20px calc(var(--safe-b) + 28px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+
+  /* ---------- Forms / shared UI in sheets ---------- */
+  .field{ margin-bottom:14px; }
+  .field label{ font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px; display:block; }
+  .field input, .field textarea, .field select{
+    width:100%; padding:13px 14px; border-radius:14px; border:1.5px solid #E7EFED;
+    font-family:inherit; font-size:14px; background:#F8FBFA; color:var(--midnight-teal);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{ outline:none; border-color:var(--aquamarine); background:#fff; }
+  .field textarea{ resize:vertical; min-height:64px; }
+  .field .hint{ font-size:11px; color:var(--muted); margin-top:5px; }
+  .field .err{ font-size:11px; color:var(--danger); margin-top:5px; font-weight:700; display:none; }
+  .field.invalid input{ border-color:var(--danger); }
+  .field.invalid .err{ display:block; }
+
+  .btn-primary{
+    width:100%; padding:15px; border-radius:16px; border:none;
+    background:linear-gradient(135deg,#00A187,#00725E); color:#fff;
+    font-weight:800; font-size:14px; font-family:inherit; margin-top:8px;
+    box-shadow:0 12px 24px -10px rgba(0,114,94,0.55);
+  }
+  .btn-primary:active{ transform:scale(.98); }
+  .btn-primary:disabled{ opacity:0.5; }
+  .btn-secondary{
+    width:100%; padding:14px; border-radius:16px; border:1.5px solid #E7EFED;
+    background:#fff; color:var(--midnight-teal); font-weight:800; font-size:13.5px;
+    font-family:inherit; margin-top:10px;
+  }
+  .btn-secondary:active{ transform:scale(.98); }
+  .btn-danger{ color:var(--danger); border-color:#FFD9D9; }
+
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .chip{ padding:10px 16px; border-radius:20px; background:#F0F4F3; font-weight:700; font-size:13px; border:none; font-family:inherit; color:var(--midnight-teal); }
+  .chip.active{ background:linear-gradient(135deg,#00A187,#00725E); color:#fff; }
+
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid #F0F4F3; gap:14px; }
+  .toggle-row:last-child{ border-bottom:none; }
+  .toggle-row .txt .t{ font-size:13.5px; font-weight:700; }
+  .toggle-row .txt .s{ font-size:11px; color:var(--muted); margin-top:2px; }
+  .toggle{ width:46px; height:27px; border-radius:20px; background:#E2ECEA; position:relative; transition:.25s ease; cursor:pointer; flex-shrink:0; border:none; }
+  .toggle.on{ background:linear-gradient(135deg,#00A187,#00725E); }
+  .toggle .knob{ position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); transition:.25s ease; }
+  .toggle.on .knob{ transform:translateX(19px); }
+
+  .list-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid #F0F4F3; gap:10px; }
+  .list-row:last-child{ border-bottom:none; }
+  .list-left{ display:flex; align-items:center; gap:12px; min-width:0; }
+  .list-icon{ width:38px; height:38px; border-radius:12px; background:#F0F4F3; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--teal-green); }
+  .list-title{ font-size:13.5px; font-weight:700; }
+  .list-sub{ font-size:11px; color:var(--muted); margin-top:2px; }
+
+  .menu-row{ display:flex; align-items:center; gap:14px; padding:14px 2px; border-bottom:1px solid #F0F4F3; width:100%; background:none; border-left:none; border-right:none; border-top:none; font-family:inherit; text-align:left; }
+  .menu-row:last-child{ border-bottom:none; }
+  .menu-row .ic{ width:42px; height:42px; border-radius:14px; background:linear-gradient(150deg,#00A187,#00725E 60%,#00352B); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+  .menu-row .txt{ flex:1; min-width:0; }
+  .menu-row .txt .t{ font-size:13.5px; font-weight:700; }
+  .menu-row .txt .s{ font-size:11px; color:var(--muted); margin-top:1px; }
+  .menu-row .chev{ flex-shrink:0; opacity:0.35; }
+
+  .stat-box{ background:#F8FBFA; border:1px solid #EEF3F1; border-radius:18px; padding:16px; text-align:center; }
+  .stat-box .v{ font-size:19px; font-weight:800; }
+  .stat-box .l{ font-size:10.5px; color:var(--muted); font-weight:700; margin-top:4px; text-transform:uppercase; letter-spacing:0.3px; }
+
+  .notif-item{ display:flex; gap:12px; padding:13px 0; border-bottom:1px solid #F0F4F3; }
+  .notif-item:last-child{ border-bottom:none; }
+  .notif-dot{ width:8px; height:8px; border-radius:50%; background:#FF6B6B; flex-shrink:0; margin-top:6px; transition:.2s; }
+  .notif-dot.read{ background:#E2ECEA; }
+  .notif-ic{ width:38px; height:38px; border-radius:12px; background:#EAF6F3; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--teal-green); }
+  .notif-txt .t{ font-size:13px; font-weight:700; }
+  .notif-txt .m{ font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.4; }
+  .notif-txt .tm{ font-size:10px; color:var(--pale-dark,#9AB0AC); margin-top:5px; font-weight:600; }
+
+  .search-box{ display:flex; align-items:center; gap:10px; background:#F0F4F3; border-radius:14px; padding:11px 14px; margin-bottom:6px; }
+  .search-box input{ border:none; background:none; flex:1; font-family:inherit; font-size:13.5px; outline:none; }
+
+  .card-visual-mini{ border-radius:20px; padding:18px; color:#fff; position:relative; overflow:hidden; margin-bottom:18px; }
+  .card-visual-mini .n{ font-size:16px; letter-spacing:1.5px; font-weight:700; margin-top:20px; }
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(var(--safe-b) + 92px);
+    transform:translateX(-50%) translateY(20px);
+    background:#00120E; color:#fff; padding:13px 20px; border-radius:16px;
+    font-size:12.5px; font-weight:700; box-shadow:0 14px 30px rgba(0,0,0,.3);
+    z-index:900; opacity:0; transition:.3s ease; pointer-events:none;
+    max-width:88%; text-align:center; display:flex; align-items:center; gap:8px;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  .center-col{ display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 0 20px; }
+  .center-col .big-ic{ width:60px; height:60px; border-radius:20px; background:linear-gradient(150deg,#00A187,#00725E 60%,#00352B); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:#fff; }
+  .frozen-badge{ display:flex; align-items:center; gap:5px; }
 </style>
 </head>
 <body class="locked">
 
 <div class="lock-screen" id="lockScreen">
-  <div class="lock-logo">Z</div>
-  <div class="lock-avatar">
-    <img src="profiel.jpg" alt="" onerror="this.parentElement.remove();">
-  </div>
-  <div class="lock-title">Welkom terug, Kain</div>
-  <div class="lock-sub">Voer je pincode in</div>
+  <div class="lock-orb o1"></div>
+  <div class="lock-orb o2"></div>
+  <div class="lock-orb o3"></div>
 
-  <div class="pin-dots" id="pinDots">
-    <div class="pin-dot"></div>
-    <div class="pin-dot"></div>
-    <div class="pin-dot"></div>
-    <div class="pin-dot"></div>
+  <div class="lock-time-row fade-in" style="animation-delay:.02s">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span id="lockClock">—</span>
   </div>
-  <div class="lock-error" id="lockError">Onjuiste pincode</div>
 
-  <div class="numpad-lock" id="numpadLock">
-    <button data-key="1">1</button>
-    <button data-key="2">2</button>
-    <button data-key="3">3</button>
-    <button data-key="4">4</button>
-    <button data-key="5">5</button>
-    <button data-key="6">6</button>
-    <button data-key="7">7</button>
-    <button data-key="8">8</button>
-    <button data-key="9">9</button>
-    <button class="ghost"></button>
-    <button data-key="0">0</button>
-    <button class="ghost" data-key="back">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6h11a2 2 0 002-2V8a2 2 0 00-2-2H9z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 10l4 4M17 10l-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
+  <div class="lock-logo-ring fade-in" style="animation-delay:.08s">
+    <div class="lock-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M7 7h10l-10 10h10" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="lock-avatar-wrap fade-in" style="animation-delay:.12s">
+    <div class="lock-avatar">
+      <img src="profiel.jpg" alt="" onerror="this.parentElement.parentElement.style.display='none';">
+    </div>
+  </div>
+
+  <div class="lock-title fade-in" id="lockTitle" style="animation-delay:.16s">Welkom terug, Kain</div>
+  <div class="lock-sub fade-in" style="animation-delay:.2s">Voer je pincode in</div>
+
+  <div class="pin-capsule fade-in" style="animation-delay:.24s">
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+  </div>
+  <div class="lock-error-wrap">
+    <div class="lock-error" id="lockError">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Onjuiste pincode
+    </div>
+  </div>
+
+  <div class="lock-bottom fade-in" style="animation-delay:.28s">
+    <div class="numpad-lock" id="numpadLock">
+      <button data-key="1"><span class="num">1</span></button>
+      <button data-key="2"><span class="num">2</span><small class="letters">ABC</small></button>
+      <button data-key="3"><span class="num">3</span><small class="letters">DEF</small></button>
+      <button data-key="4"><span class="num">4</span><small class="letters">GHI</small></button>
+      <button data-key="5"><span class="num">5</span><small class="letters">JKL</small></button>
+      <button data-key="6"><span class="num">6</span><small class="letters">MNO</small></button>
+      <button data-key="7"><span class="num">7</span><small class="letters">PQRS</small></button>
+      <button data-key="8"><span class="num">8</span><small class="letters">TUV</small></button>
+      <button data-key="9"><span class="num">9</span><small class="letters">WXYZ</small></button>
+      <button class="ghost"></button>
+      <button data-key="0"><span class="num">0</span></button>
+      <button class="ghost" data-key="back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6h11a2 2 0 002-2V8a2 2 0 00-2-2H9z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 10l4 4M17 10l-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="faceid-wrap" id="faceIdBtn">
+      <div class="faceid-circle" id="faceIdCircle">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2M9 10v2M15 10v2M8 16s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="faceid-label">Ontgrendel met Face ID</span>
+    </div>
   </div>
 </div>
 
-<div class="app">
+<div class="app" id="appRoot">
 
   <div class="hero">
     <div class="header fade-in" style="animation-delay:.02s">
@@ -414,91 +675,72 @@
         <p class="sub" id="todayDate">—</p>
       </div>
       <div class="header-right">
-        <div class="avatar" id="avatar">
-          <img src="profiel.jpg" alt="" onerror="this.remove(); document.getElementById('avatar').textContent='K';">
-        </div>
-        <div class="bell-btn">
-          <span class="bell-dot"></span>
+        <button class="avatar" id="avatarBtn">
+          <img src="profiel.jpg" alt="" onerror="this.remove(); document.getElementById('avatarBtn').textContent='K';">
+        </button>
+        <button class="bell-btn" id="bellBtn">
+          <span class="bell-dot" id="bellDot"></span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2a6 6 0 00-6 6v3.6c0 .7-.27 1.37-.76 1.87L4 15h16l-1.24-1.53c-.49-.5-.76-1.17-.76-1.87V8a6 6 0 00-6-6z" fill="white"/><path d="M9.5 18a2.5 2.5 0 005 0" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
+        </button>
       </div>
     </div>
 
     <div class="fade-in" style="animation-delay:.08s">
       <div class="balance-label">Portemonnee saldo</div>
       <div class="balance-amount">
-        <span class="amt" id="balanceAmt">€43.436,00</span>
-        <span class="eye-btn" id="eyeBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3l18 18" stroke-width="1.8" stroke-linecap="round"/><path d="M10.6 5.2A10.9 10.9 0 0112 5c5 0 9 4 10.5 7-0.6 1.2-1.6 2.6-2.9 3.8M6.6 6.6C4.5 8 3 9.9 1.5 12c1.5 3 5.5 7 10.5 7 1.3 0 2.6-.3 3.8-.8" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </span>
+        <span class="amt" id="balanceAmt">€0,00</span>
+        <button class="eye-btn" id="eyeBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" id="eyeIcon"><path d="M3 3l18 18" stroke-width="1.8" stroke-linecap="round"/><path d="M10.6 5.2A10.9 10.9 0 0112 5c5 0 9 4 10.5 7-0.6 1.2-1.6 2.6-2.9 3.8M6.6 6.6C4.5 8 3 9.9 1.5 12c1.5 3 5.5 7 10.5 7 1.3 0 2.6-.3 3.8-.8" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="balance-actions">
-        <div class="round-action">
+        <button class="round-action" id="topupBtn">
           <div class="circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
           Opwaarderen
-        </div>
-        <div class="round-action">
+        </button>
+        <button class="round-action" id="withdrawBtn">
           <div class="circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2" stroke="white" stroke-width="2"/><path d="M12 3v8M9 8l3 3 3-3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           Opnemen
-        </div>
+        </button>
       </div>
     </div>
 
-    <div class="card-carousel fade-in" id="cardCarousel" style="animation-delay:.14s">
-      <div class="visa-card teal">
-        <div class="brand">✦ Zentra</div>
-        <div class="chip"></div>
-        <div>
-          <div class="number">**** **** **** 4289</div>
-          <div class="meta"><span>EXP 08/29</span><span>CVV •••</span></div>
-        </div>
-        <div class="bottom-row"><span class="holder">Kain</span><span class="visa-logo">VISA</span></div>
-      </div>
-      <div class="visa-card black">
-        <div class="brand">✦ Zentra</div>
-        <div class="chip"></div>
-        <div>
-          <div class="number">**** **** **** 7731</div>
-          <div class="meta"><span>EXP 11/28</span><span>CVV •••</span></div>
-        </div>
-        <div class="bottom-row"><span class="holder">Kain</span><span class="visa-logo">VISA</span></div>
-      </div>
-    </div>
-    <div class="dots" id="cardDots"><span class="on"></span><span></span></div>
+    <div class="card-carousel fade-in" id="cardCarousel" style="animation-delay:.14s"></div>
+    <div class="dots" id="cardDots"></div>
   </div>
 
   <div class="sheet">
 
-    <div class="quick-grid fade-in" style="animation-delay:.18s">
-      <button class="quick-item">
+    <div class="quick-grid fade-in" style="animation-delay:.18s" id="quickGrid">
+      <button class="quick-item" data-action="transfer">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 8h13M13 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16H7M11 20l-4-4 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span>Overschrijven</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="contactless">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2" stroke="white" stroke-width="1.8"/><path d="M11 18h2" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <span>Contactloos</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="account">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="white" stroke-width="1.8"/><path d="M3 10h18" stroke="white" stroke-width="1.8"/></svg></div>
         <span>Rekening</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="protection">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
         <span>Bescherming</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="invest">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <span>Beleggen</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="flazz">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="white" stroke-width="1.8"/><path d="M2 10h20" stroke="white" stroke-width="1.8"/></svg></div>
         <span>Flazz</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="estatement">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M6 2h9l3 3v17H6z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <span>E-Statement</span>
       </button>
-      <button class="quick-item">
+      <button class="quick-item" data-action="allmenu">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/></svg></div>
         <span>Alle menu's</span>
       </button>
@@ -507,39 +749,12 @@
     <div class="analytics-card fade-in" style="animation-delay:.24s">
       <div class="analytics-head">
         <h3>Analyse</h3>
-        <div class="month-pill" id="monthLabel">—</div>
+        <button class="month-pill" id="monthLabel">—</button>
       </div>
-      <div class="donut-row">
-        <div class="donut-wrap">
-          <svg width="112" height="112" viewBox="0 0 110 110">
-            <circle cx="55" cy="55" r="45" fill="none" stroke="#EAF2F1" stroke-width="14"/>
-            <circle cx="55" cy="55" r="45" fill="none" stroke="#002220" stroke-width="14"
-              stroke-dasharray="282.6" stroke-dashoffset="209" transform="rotate(-90 55 55)" stroke-linecap="round"/>
-            <circle cx="55" cy="55" r="45" fill="none" stroke="#00725E" stroke-width="14"
-              stroke-dasharray="282.6" stroke-dashoffset="181" transform="rotate(7.5 55 55)" stroke-linecap="round"/>
-            <circle cx="55" cy="55" r="45" fill="none" stroke="#48AAA3" stroke-width="14"
-              stroke-dasharray="282.6" stroke-dashoffset="184" transform="rotate(137.5 55 55)" stroke-linecap="round"/>
-          </svg>
-          <div class="donut-total"><div class="v">€8.285,18</div><div class="l">totaal</div></div>
-        </div>
-        <div class="legend">
-          <div class="legend-row">
-            <div class="legend-left"><span class="dot" style="background:#002220"></span><span class="legend-name">Beleggen</span></div>
-            <div style="text-align:right"><div class="legend-amt">€2.102,84</div><span class="legend-pct">26%</span></div>
-          </div>
-          <div class="legend-row">
-            <div class="legend-left"><span class="dot" style="background:#00725E"></span><span class="legend-name">Eten</span></div>
-            <div style="text-align:right"><div class="legend-amt">€3.048,42</div><span class="legend-pct">36%</span></div>
-          </div>
-          <div class="legend-row">
-            <div class="legend-left"><span class="dot" style="background:#48AAA3"></span><span class="legend-name">Boodschappen</span></div>
-            <div style="text-align:right"><div class="legend-amt">€3.133,92</div><span class="legend-pct">38%</span></div>
-          </div>
-        </div>
-      </div>
+      <div class="donut-row" id="donutRow"></div>
     </div>
 
-    <div class="section-head fade-in" style="animation-delay:.28s"><h3>Transacties</h3><span class="see-all">Alles →</span></div>
+    <div class="section-head fade-in" style="animation-delay:.28s"><h3>Transacties</h3><button class="see-all" id="seeAllBtn">Alles →</button></div>
     <div class="segmented fade-in" style="animation-delay:.3s">
       <div class="segmented-slider" id="segSlider"></div>
       <button class="seg-btn" data-seg="income">Inkomsten</button>
@@ -551,169 +766,501 @@
   </div>
 </div>
 
+<div class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-nav="home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a2 2 0 01-2 2H6a2 2 0 01-2-2v-9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" data-nav="cards">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span>Kaarten</span>
+  </button>
+  <button class="nav-item" data-nav="analytics">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Analyse</span>
+  </button>
+  <button class="nav-item" data-nav="profile">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Profiel</span>
+  </button>
+</div>
+
+<div class="sheet-overlay" id="sheetOverlay">
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet-panel" id="sheetPanel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Titel</h2>
+      <button class="sheet-close" id="sheetCloseBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="#002220" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  // ---------- PIN lock screen ----------
-  (function(){
-    const CORRECT_PIN = '1925';
-    const lockScreen = document.getElementById('lockScreen');
-    const pinDotsEl = document.getElementById('pinDots');
-    const pinDots = document.querySelectorAll('.pin-dot');
-    const lockError = document.getElementById('lockError');
-    const numpad = document.getElementById('numpadLock');
-    let entered = '';
+/* =====================================================================
+   ZENTRA — state, rendering, and all interactive flows
+   ===================================================================== */
+(function(){
+  'use strict';
 
-    function updateDots(){
-      pinDots.forEach((d, i) => d.classList.toggle('filled', i < entered.length));
-    }
+  /* ---------------- State ---------------- */
+  const LS_KEY = 'zentraState_v1';
 
-    function wrongPin(){
-      lockError.classList.add('show');
-      pinDots.forEach(d => d.classList.add('err'));
-      pinDotsEl.classList.add('shake');
-      if(navigator.vibrate) navigator.vibrate(120);
-      setTimeout(() => {
-        entered = '';
-        updateDots();
-        pinDots.forEach(d => d.classList.remove('err'));
-        pinDotsEl.classList.remove('shake');
-      }, 420);
-    }
-
-    function unlock(){
-      lockScreen.classList.add('unlocked');
-      document.body.classList.remove('locked');
-      setTimeout(() => { lockScreen.style.display = 'none'; }, 500);
-    }
-
-    numpad.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if(!btn || !btn.dataset.key) return;
-      lockError.classList.remove('show');
-      const key = btn.dataset.key;
-      if(key === 'back'){
-        entered = entered.slice(0, -1);
-        updateDots();
-        return;
-      }
-      if(entered.length >= 4) return;
-      entered += key;
-      updateDots();
-      if(entered.length === 4){
-        setTimeout(() => {
-          if(entered === CORRECT_PIN) unlock();
-          else wrongPin();
-        }, 150);
-      }
-    });
-  })();
-
-  // ---------- Live date ----------
-  const now = new Date();
-  const dayNames = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
   const monthNames = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const dayNames = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  const catColors = ['#002220','#00725E','#48AAA3','#8FD6C9','#B0CECC','#D8B95E','#6B8F8A'];
 
-  function formatToday(d){
-    return dayNames[d.getDay()] + ' ' + d.getDate() + ' ' + monthNames[d.getMonth()] + ' ' + d.getFullYear();
-  }
-  document.getElementById('todayDate').textContent = formatToday(now).replace(/^./, c => c.toUpperCase());
-  document.getElementById('monthLabel').textContent = monthNames[now.getMonth()] + ' ' + now.getFullYear();
-
-  const hour = now.getHours();
-  const greetEl = document.getElementById('greeting');
-  greetEl.textContent = hour < 12 ? 'Goedemorgen, Kain' : hour < 18 ? 'Goedemiddag, Kain' : 'Goedenavond, Kain';
-
-  // ---------- Balance hide/show ----------
-  const balanceAmt = document.getElementById('balanceAmt');
-  const eyeBtn = document.getElementById('eyeBtn');
-  const realBalance = '€43.436,00';
-  let hidden = false;
-  eyeBtn.addEventListener('click', () => {
-    hidden = !hidden;
-    balanceAmt.textContent = hidden ? '••••••••' : realBalance;
-  });
-
-  // ---------- Card carousel dots ----------
-  const carousel = document.getElementById('cardCarousel');
-  const dots = document.querySelectorAll('#cardDots span');
-  carousel.addEventListener('scroll', () => {
-    const idx = Math.round(carousel.scrollLeft / carousel.clientWidth);
-    dots.forEach((d,i) => d.classList.toggle('on', i === idx));
-  });
-
-  // ---------- Transactions (relative to real today) ----------
-  function daysAgoLabel(n){
-    if(n === 0) return 'Vandaag';
-    if(n === 1) return 'Gisteren';
-    return n + ' dagen geleden';
-  }
-  function dateStr(n){
-    const d = new Date(now);
+  function tsForDaysAgo(n, hh, mm){
+    const d = new Date();
     d.setDate(d.getDate() - n);
+    d.setHours(hh, mm, 0, 0);
+    return d.getTime();
+  }
+
+  function defaultState(){
+    return {
+      balance: 43436.00,
+      flazzBalance: 45.50,
+      invested: 8000.00,
+      investHoldings: [
+        {name:'Vanguard Growth Fund', pct:0.55},
+        {name:'ETF Wereldwijd', pct:0.30},
+        {name:'Staatsobligaties', pct:0.15}
+      ],
+      pin: '1925',
+      profile: { name:'Kain', email:'kain@zentra.nl' },
+      iban: 'NL91 ZENT 0417 1643 00',
+      bic: 'ZENTNL2A',
+      contactless: true,
+      protections: { reis:true, aankoop:true, fraude:true },
+      settings: { faceId:true },
+      cards: [
+        {id:1, type:'teal', number:'4532889011234289', holder:'Kain', exp:'08/29', frozen:false, limit:5000},
+        {id:2, type:'black', number:'5412773499817731', holder:'Kain', exp:'11/28', frozen:false, limit:8000}
+      ],
+      notifications: [
+        {id:3, title:'Betaling gelukt', msg:'Je Netflix abonnement is verlengd voor €292,16', time:tsForDaysAgo(2,9,15), read:true},
+        {id:2, title:'Dividend ontvangen', msg:'€142,30 dividend van Vanguard is bijgeschreven', time:tsForDaysAgo(3,10,0), read:false},
+        {id:1, title:'Beveiliging', msg:'Nieuwe login gedetecteerd op iPhone 15', time:tsForDaysAgo(0,7,45), read:false}
+      ],
+      notifSeq: 4,
+      txSeq: 100,
+      transactions: [
+        {id:1, type:'expense', name:'Amazon Marketplace', cat:'Winkelbestelling', group:'Overig', amt:-269.77, ts:tsForDaysAgo(0,12,42), ic:'A', bg:'linear-gradient(135deg,#FFB020,#FF9900)', logo:'amazon'},
+        {id:2, type:'expense', name:'Vanguard Growth Fund', cat:'Automatische overschrijving', group:'Beleggen', amt:-1308.60, ts:tsForDaysAgo(0,8,20), ic:'V', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)', logo:'vanguard'},
+        {id:3, type:'expense', name:'Delta Airlines', cat:'Reisboeking', group:'Vervoer', amt:-1337.23, ts:tsForDaysAgo(1,22,10), ic:'icon:plane', bg:'linear-gradient(135deg,#3a3a3a,#111827)'},
+        {id:4, type:'expense', name:'Netflix', cat:'Abonnement', group:'Abonnementen', amt:-292.16, ts:tsForDaysAgo(1,9,15), ic:'N', bg:'linear-gradient(135deg,#F5333F,#E50914)', logo:'netflix'},
+        {id:5, type:'expense', name:'Huur — City Apartments', cat:'Vaste maandelijkse order', group:'Wonen', amt:-934.13, ts:tsForDaysAgo(2,18,5), ic:'icon:building', bg:'linear-gradient(135deg,#14A794,#0F766E)'},
+        {id:6, type:'expense', name:'Restaurant De Kroon', cat:'Diner', group:'Eten', amt:-78.90, ts:tsForDaysAgo(2,20,15), ic:'icon:utensils', bg:'linear-gradient(135deg,#FF8A5C,#E85D3D)'},
+        {id:7, type:'expense', name:'Albert Heijn', cat:'Boodschappen', group:'Boodschappen', amt:-186.40, ts:tsForDaysAgo(3,17,12), ic:'AH', bg:'linear-gradient(135deg,#3FBF3F,#1E9E1E)'},
+        {id:8, type:'expense', name:'Spotify Premium', cat:'Abonnement verlenging', group:'Abonnementen', amt:-947.81, ts:tsForDaysAgo(4,7,0), ic:'S', bg:'linear-gradient(135deg,#2FE076,#1DB954)', logo:'spotify'},
+        {id:9, type:'expense', name:'Uber Rides', cat:'POS betaling', group:'Vervoer', amt:-1268.97, ts:tsForDaysAgo(6,14,33), ic:'U', bg:'linear-gradient(135deg,#333,#000)', logo:'uber'},
+        {id:10, type:'income', name:'Salaris — Zentra Corp', cat:'Maandelijkse betaling', group:'Salaris', amt:8500.00, ts:tsForDaysAgo(0,9,0), ic:'€', bg:'linear-gradient(135deg,#00A187,#00725E)'},
+        {id:11, type:'income', name:'Freelance Project', cat:'Factuur betaald', group:'Freelance', amt:620.00, ts:tsForDaysAgo(1,16,20), ic:'F', bg:'linear-gradient(135deg,#6FC7BE,#48AAA3)'},
+        {id:12, type:'income', name:'Dividend Vanguard', cat:'Beleggingsopbrengst', group:'Beleggen', amt:142.30, ts:tsForDaysAgo(3,10,0), ic:'V', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)', logo:'vanguard'}
+      ]
+    };
+  }
+
+  let state = loadState();
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return Object.assign(def, parsed);
+      }
+    }catch(e){}
+    return defaultState();
+  }
+  function saveState(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ---------------- Helpers ---------------- */
+  function fmt(n){
+    const v = Math.abs(n).toLocaleString('nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2});
+    return (n < 0 ? '-' : '') + '€' + v;
+  }
+  function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms || 30); }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function uid(){ return Date.now() + Math.floor(Math.random()*1000); }
+
+  /* ---------------- SVG icon library (no emoji, ever) ---------------- */
+  const ICON_PATHS = {
+    plane: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+    building: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 21v-4h6v4M9 8h1M9 12h1M14 8h1M14 12h1"/>',
+    utensils: '<path d="M6 2v7a2 2 0 002 2v11M6 2v7M9 2v7"/><path d="M17 2c-1.7 0-3 2.5-3 5.5S15.3 12 17 12v10"/>',
+    snowflake: '<path d="M12 2v20M5 6l14 12M19 6L5 18M2 12h20"/>',
+    document: '<path d="M6 2h9l3 3v17H6z"/><path d="M9 12h6M9 16h6"/>',
+    card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+    euro: '<path d="M17 8a6 6 0 100 8"/><path d="M5 10h8M5 13h6"/>',
+    headset: '<path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="2" y="13" width="4" height="6" rx="1.3"/><rect x="18" y="13" width="4" height="6" rx="1.3"/>',
+    sliders: '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/>',
+    gift: '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 8h18M12 8v13"/><path d="M12 8c-1-4-6-5-6-1.5S9.5 8 12 8zM12 8c1-4 6-5 6-1.5S14.5 8 12 8z"/>',
+    logout: '<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+    chat: '<path d="M21 11.5a8.38 8.38 0 01-4.9 7.6 8.5 8.5 0 01-9.3-1.8L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 018-8.6h.5a8.48 8.48 0 018 8.1v.4z"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+    bell: '<path d="M12 2a6 6 0 00-6 6v3.6c0 .7-.27 1.37-.76 1.87L4 15h16l-1.24-1.53c-.49-.5-.76-1.17-.76-1.87V8a6 6 0 00-6-6z"/><path d="M9.5 18a2.5 2.5 0 005 0"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    bank: '<path d="M3 21h18M4 21V10M20 21V10M2 10l10-6 10 6M6 10v11M18 10v11M10 10v11M14 10v11"/>',
+    hash: '<path d="M5 9h14M5 15h14M10 3L8 21M16 3l-2 18"/>'
+  };
+  function icon(name, opts){
+    opts = opts || {};
+    const size = opts.size || 18;
+    const inner = ICON_PATHS[name] || '';
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';
+  }
+
+  let toastTimer = null;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ---------------- Sheet system ---------------- */
+  const sheetOverlay = document.getElementById('sheetOverlay');
+  const sheetPanel = document.getElementById('sheetPanel');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sheetBody = document.getElementById('sheetBody');
+  const sheetBackdrop = document.getElementById('sheetBackdrop');
+  const sheetCloseBtn = document.getElementById('sheetCloseBtn');
+
+  function openSheet(title, html, onMount){
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = html;
+    sheetOverlay.classList.add('open');
+    document.body.classList.add('sheet-locked');
+    sheetBody.scrollTop = 0;
+    if(typeof onMount === 'function') onMount(sheetBody);
+  }
+  function closeSheet(){
+    sheetOverlay.classList.remove('open');
+    document.body.classList.remove('sheet-locked');
+  }
+  sheetBackdrop.addEventListener('click', closeSheet);
+  sheetCloseBtn.addEventListener('click', closeSheet);
+
+  /* ---------------- Rendering ---------------- */
+  function renderHeader(){
+    const now = new Date();
+    document.getElementById('todayDate').textContent =
+      (dayNames[now.getDay()] + ' ' + now.getDate() + ' ' + monthNames[now.getMonth()] + ' ' + now.getFullYear())
+        .replace(/^./, c => c.toUpperCase());
+    const hour = now.getHours();
+    const first = state.profile.name.split(' ')[0];
+    document.getElementById('greeting').textContent =
+      (hour < 12 ? 'Goedemorgen, ' : hour < 18 ? 'Goedemiddag, ' : 'Goedenavond, ') + first;
+    document.getElementById('lockTitle').textContent = 'Welkom terug, ' + first;
+  }
+
+  let balanceHidden = false;
+  function renderBalance(){
+    const el = document.getElementById('balanceAmt');
+    el.textContent = balanceHidden ? '••••••••' : fmt(state.balance);
+  }
+
+  function cardNumberMasked(num){
+    return '**** **** **** ' + num.slice(-4);
+  }
+  function cardNumberSpaced(num){
+    return num.replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  function renderCards(){
+    const wrap = document.getElementById('cardCarousel');
+    wrap.innerHTML = state.cards.map((c, i) => `
+      <button class="visa-card ${c.type}" data-card-idx="${i}">
+        ${c.frozen ? `<div class="frozen-badge">${icon('snowflake',{size:11})} Bevroren</div>` : ''}
+        <div class="brand"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg> Zentra</div>
+        <div class="chip"></div>
+        <div>
+          <div class="number">${cardNumberMasked(c.number)}</div>
+          <div class="meta"><span>EXP ${c.exp}</span><span>CVV •••</span></div>
+        </div>
+        <div class="bottom-row"><span class="holder">${escapeHtml(c.holder)}</span><span class="visa-logo">VISA</span></div>
+      </button>
+    `).join('') + `<button class="add-card-btn" id="addCardBtn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#7C938F" stroke-width="2" stroke-linecap="round"/></svg>
+        Kaart toevoegen
+      </button>`;
+    document.querySelectorAll('[data-card-idx]').forEach(btn => {
+      btn.addEventListener('click', () => openCardDetail(parseInt(btn.dataset.cardIdx, 10)));
+    });
+    document.getElementById('addCardBtn').addEventListener('click', addCard);
+    renderCardDots();
+  }
+  function renderCardDots(){
+    const dotsWrap = document.getElementById('cardDots');
+    const total = state.cards.length + 1;
+    dotsWrap.innerHTML = '';
+    for(let i=0;i<total;i++){
+      const s = document.createElement('span');
+      if(i===0) s.classList.add('on');
+      dotsWrap.appendChild(s);
+    }
+  }
+
+  function addCard(){
+    const types = ['teal','black','gold'];
+    const type = types[state.cards.length % types.length];
+    const number = String(Math.floor(4000000000000000 + Math.random()*900000000000000));
+    const d = new Date(); d.setFullYear(d.getFullYear()+4);
+    const exp = String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getFullYear()).slice(-2);
+    state.cards.push({id: uid(), type, number, holder: state.profile.name, exp, frozen:false, limit:3000});
+    saveState();
+    renderCards();
+    vibrate(30);
+    showToast('Nieuwe virtuele kaart toegevoegd');
+  }
+
+  function renderNotifBadge(){
+    const unread = state.notifications.filter(n => !n.read).length;
+    document.getElementById('bellDot').classList.toggle('hidden', unread === 0);
+  }
+
+  function dayBucketLabel(ts){
+    const d = new Date(ts); d.setHours(0,0,0,0);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const diff = Math.round((today - d) / 86400000);
+    if(diff === 0) return 'Vandaag';
+    if(diff === 1) return 'Gisteren';
+    if(diff < 0) return 'Gepland';
+    return diff + ' dagen geleden';
+  }
+  function dateShort(ts){
+    const d = new Date(ts);
     return monthNames[d.getMonth()].slice(0,3) + ' ' + d.getDate();
   }
-
-  const expenseData = [
-    {n:0, items:[
-      {name:'Amazon Marketplace', time:'12:42', cat:'Winkelbestelling', amt:'-€269,77', bg:'linear-gradient(135deg,#FFB020,#FF9900)', ic:'A', logo:'amazon'},
-      {name:'Vanguard Growth Fund', time:'08:20', cat:'Automatische overschrijving', amt:'-€1.308,60', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)', ic:'V', logo:'vanguard'},
-    ]},
-    {n:1, items:[
-      {name:'Delta Airlines', time:'22:10', cat:'Reisboeking', amt:'-€1.337,23', bg:'linear-gradient(135deg,#3a3a3a,#111827)', ic:'✈', logo:'delta'},
-      {name:'Netflix', time:'09:15', cat:'Abonnement', amt:'-€292,16', bg:'linear-gradient(135deg,#F5333F,#E50914)', ic:'N', logo:'netflix'},
-    ]},
-    {n:2, items:[
-      {name:'Huur — City Apartments', time:'18:05', cat:'Vaste maandelijkse order', amt:'-€934,13', bg:'linear-gradient(135deg,#14A794,#0F766E)', ic:'🏢'},
-    ]},
-    {n:4, items:[
-      {name:'Spotify Premium', time:'07:00', cat:'Abonnement verlenging', amt:'-€947,81', bg:'linear-gradient(135deg,#2FE076,#1DB954)', ic:'♫', logo:'spotify'},
-    ]},
-    {n:6, items:[
-      {name:'Uber Rides', time:'14:33', cat:'POS betaling', amt:'-€1.268,97', bg:'linear-gradient(135deg,#333,#000)', ic:'U', logo:'uber'},
-    ]},
-  ];
-  const incomeData = [
-    {n:0, items:[
-      {name:'Salaris — Zentra Corp', time:'09:00', cat:'Maandelijkse betaling', amt:'+€8.500,00', bg:'linear-gradient(135deg,#00A187,#00725E)', ic:'€'},
-    ]},
-    {n:1, items:[
-      {name:'Freelance Project', time:'16:20', cat:'Factuur betaald', amt:'+€620,00', bg:'linear-gradient(135deg,#6FC7BE,#48AAA3)', ic:'F'},
-    ]},
-    {n:3, items:[
-      {name:'Dividend Vanguard', time:'10:00', cat:'Beleggingsopbrengst', amt:'+€142,30', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)', ic:'V', logo:'vanguard'},
-    ]},
-  ];
+  function timeShort(ts){
+    const d = new Date(ts);
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
 
   function iconHtml(it){
     if(it.logo){
       return `<div class="tx-icon logo"><img src="https://cdn.simpleicons.org/${it.logo}" alt=""
         onerror="var p=this.parentElement; p.classList.remove('logo'); p.style.background='${it.bg}'; p.textContent='${it.ic}';"></div>`;
     }
-    return `<div class="tx-icon" style="background:${it.bg}">${it.ic}</div>`;
+    const isSvg = typeof it.ic === 'string' && it.ic.indexOf('icon:') === 0;
+    const content = isSvg ? icon(it.ic.slice(5), {size:20}) : it.ic;
+    return `<div class="tx-icon" style="background:${it.bg}">${content}</div>`;
   }
 
-  function renderTx(data, positive){
+  function groupByDay(items){
+    const map = new Map();
+    items.slice().sort((a,b) => b.ts - a.ts).forEach(it => {
+      const key = dayBucketLabel(it.ts) + '|' + new Date(it.ts).toDateString();
+      if(!map.has(key)) map.set(key, {label: dayBucketLabel(it.ts), items:[]});
+      map.get(key).items.push(it);
+    });
+    return Array.from(map.values());
+  }
+
+  let currentSeg = 'expense';
+  function renderTx(){
     const list = document.getElementById('txList');
-    list.innerHTML = data.map(group => `
-      <div class="day-label">${daysAgoLabel(group.n)}</div>
+    const items = state.transactions.filter(t => t.type === currentSeg);
+    if(items.length === 0){
+      list.innerHTML = '<div class="empty-state">Nog geen ' + (currentSeg==='income'?'inkomsten':'uitgaven') + '</div>';
+      return;
+    }
+    const groups = groupByDay(items);
+    list.innerHTML = groups.map(group => `
+      <div class="day-label">${group.label}</div>
       ${group.items.map(it => `
-        <div class="tx-row">
+        <button class="tx-row" data-tx-id="${it.id}">
           <div class="tx-left">
             ${iconHtml(it)}
             <div>
-              <div class="tx-name">${it.name}</div>
-              <div class="tx-sub">${dateStr(group.n)} · ${it.time}</div>
+              <div class="tx-name">${escapeHtml(it.name)}</div>
+              <div class="tx-sub">${dateShort(it.ts)} · ${timeShort(it.ts)}</div>
             </div>
           </div>
           <div class="tx-right">
-            <div class="tx-amt ${positive ? 'pos' : ''}">${it.amt}</div>
-            <div class="tx-cat">${it.cat}</div>
+            <div class="tx-amt ${it.amt>0 ? 'pos' : ''}">${fmt(it.amt)}</div>
+            <div class="tx-cat">${escapeHtml(it.cat)}</div>
           </div>
-        </div>
+        </button>
       `).join('')}
     `).join('');
+    list.querySelectorAll('[data-tx-id]').forEach(row => {
+      row.addEventListener('click', () => openTxDetail(parseInt(row.dataset.txId,10)));
+    });
   }
-  renderTx(expenseData, false);
 
+  function openTxDetail(id){
+    const it = state.transactions.find(t => t.id === id);
+    if(!it) return;
+    const html = `
+      <div class="center-col">
+        <div class="big-ic" style="background:${it.bg}">${it.logo ? '' : (String(it.ic).indexOf('icon:')===0 ? icon(it.ic.slice(5),{size:26}) : `<span style="color:#fff;font-weight:800;font-size:22px">${it.ic}</span>`)}</div>
+        <div style="font-size:20px;font-weight:800;">${fmt(it.amt)}</div>
+        <div style="font-size:13px;color:var(--muted);font-weight:600;margin-top:4px;">${escapeHtml(it.name)}</div>
+      </div>
+      <div class="list-row"><div class="list-title">Categorie</div><div class="list-sub" style="text-align:right">${escapeHtml(it.cat)}</div></div>
+      <div class="list-row"><div class="list-title">Datum</div><div class="list-sub" style="text-align:right">${dateShort(it.ts)} · ${timeShort(it.ts)}</div></div>
+      <div class="list-row"><div class="list-title">Status</div><div class="list-sub" style="text-align:right;color:var(--teal-green);font-weight:700;">Voltooid</div></div>
+      <div class="list-row"><div class="list-title">Referentie</div><div class="list-sub" style="text-align:right">ZTX-${it.id}</div></div>
+      <button class="btn-secondary" id="txDoneBtn">Sluiten</button>
+    `;
+    openSheet('Transactiedetails', html, body => {
+      body.querySelector('#txDoneBtn').addEventListener('click', closeSheet);
+    });
+  }
+
+  document.getElementById('seeAllBtn').addEventListener('click', openAllTx);
+  function openAllTx(){
+    const render = (filter) => {
+      const q = (filter||'').toLowerCase();
+      const items = state.transactions.filter(t => t.name.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q))
+        .slice().sort((a,b) => b.ts - a.ts);
+      return items.length === 0
+        ? '<div class="empty-state">Geen resultaten</div>'
+        : items.map(it => `
+          <div class="list-row">
+            <div class="list-left">
+              ${iconHtml(it)}
+              <div>
+                <div class="list-title">${escapeHtml(it.name)}</div>
+                <div class="list-sub">${dateShort(it.ts)} · ${timeShort(it.ts)}</div>
+              </div>
+            </div>
+            <div class="tx-amt ${it.amt>0?'pos':''}">${fmt(it.amt)}</div>
+          </div>
+        `).join('');
+    };
+    const html = `
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#7C938F" stroke-width="1.8"/><path d="M21 21l-4.3-4.3" stroke="#7C938F" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="text" id="txSearch" placeholder="Zoek transacties…">
+      </div>
+      <div id="allTxList">${render('')}</div>
+    `;
+    openSheet('Alle transacties', html, body => {
+      body.querySelector('#txSearch').addEventListener('input', e => {
+        body.querySelector('#allTxList').innerHTML = render(e.target.value);
+      });
+    });
+  }
+
+  /* ---------------- Analytics ---------------- */
+  function monthOffset(base, delta){
+    const d = new Date(base);
+    d.setMonth(d.getMonth() + delta);
+    return d;
+  }
+  let analyticsMonth = new Date();
+
+  function computeAnalytics(monthDate){
+    const y = monthDate.getFullYear(), m = monthDate.getMonth();
+    const items = state.transactions.filter(t => t.type === 'expense' && (() => {
+      const d = new Date(t.ts); return d.getFullYear()===y && d.getMonth()===m;
+    })());
+    const byGroup = new Map();
+    items.forEach(it => {
+      const g = it.group || 'Overig';
+      byGroup.set(g, (byGroup.get(g)||0) + Math.abs(it.amt));
+    });
+    let arr = Array.from(byGroup.entries()).map(([name, amt]) => ({name, amt}));
+    arr.sort((a,b) => b.amt - a.amt);
+    if(arr.length > 5){
+      const rest = arr.slice(4).reduce((s,x) => s+x.amt, 0);
+      arr = arr.slice(0,4);
+      arr.push({name:'Overig', amt:rest});
+    }
+    const total = arr.reduce((s,x) => s+x.amt, 0);
+    arr.forEach((x,i) => { x.color = catColors[i % catColors.length]; x.pct = total>0 ? Math.round((x.amt/total)*100) : 0; });
+    return {arr, total};
+  }
+
+  function renderAnalytics(){
+    document.getElementById('monthLabel').textContent = monthNames[analyticsMonth.getMonth()] + ' ' + analyticsMonth.getFullYear();
+    const {arr, total} = computeAnalytics(analyticsMonth);
+    const row = document.getElementById('donutRow');
+    if(arr.length === 0){
+      row.innerHTML = '<div class="empty-state" style="width:100%">Geen uitgaven deze maand</div>';
+      return;
+    }
+    let acc = 0;
+    const stops = arr.map(x => {
+      const start = acc, end = acc + x.pct;
+      acc = end;
+      return `${x.color} ${start}% ${end}%`;
+    }).join(', ');
+    row.innerHTML = `
+      <div class="donut-wrap">
+        <div class="donut-ring" style="background:conic-gradient(${stops})"></div>
+        <div class="donut-hole"></div>
+        <div class="donut-total"><div class="v">${fmt(total)}</div><div class="l">totaal</div></div>
+      </div>
+      <div class="legend">
+        ${arr.map(x => `
+          <div class="legend-row">
+            <div class="legend-left"><span class="dot" style="background:${x.color}"></span><span class="legend-name">${escapeHtml(x.name)}</span></div>
+            <div style="text-align:right"><div class="legend-amt">${fmt(-x.amt)}</div><span class="legend-pct">${x.pct}%</span></div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  document.getElementById('monthLabel').addEventListener('click', openAnalyticsSheet);
+
+  function openAnalyticsSheet(){
+    let m = new Date(analyticsMonth);
+    const build = () => {
+      const {arr, total} = computeAnalytics(m);
+      let acc = 0;
+      const stops = arr.length ? arr.map(x => { const s=acc,e=acc+x.pct; acc=e; return `${x.color} ${s}% ${e}%`; }).join(', ') : '#EAF2F1 0% 100%';
+      const incomeItems = state.transactions.filter(t => t.type==='income' && (() => { const d=new Date(t.ts); return d.getFullYear()===m.getFullYear() && d.getMonth()===m.getMonth(); })());
+      const incomeTotal = incomeItems.reduce((s,x) => s+x.amt, 0);
+      return `
+        <div class="segmented" style="margin-top:2px">
+          <div style="position:absolute;inset:0;"></div>
+          <button class="chip" id="monthPrev" style="flex:0 0 auto;background:#F0F4F3;">←</button>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;text-transform:capitalize;">${monthNames[m.getMonth()]} ${m.getFullYear()}</div>
+          <button class="chip" id="monthNext" style="flex:0 0 auto;background:#F0F4F3;">→</button>
+        </div>
+        <div style="display:flex;gap:10px;margin:16px 0 20px;">
+          <div class="stat-box" style="flex:1"><div class="v" style="color:var(--teal-green)">${fmt(incomeTotal)}</div><div class="l">Inkomsten</div></div>
+          <div class="stat-box" style="flex:1"><div class="v" style="color:var(--danger)">${fmt(-total)}</div><div class="l">Uitgaven</div></div>
+        </div>
+        <div class="donut-row">
+          ${arr.length ? `<div class="donut-wrap"><div class="donut-ring" style="background:conic-gradient(${stops})"></div><div class="donut-hole"></div><div class="donut-total"><div class="v">${fmt(total)}</div><div class="l">totaal</div></div></div>
+          <div class="legend">${arr.map(x => `<div class="legend-row"><div class="legend-left"><span class="dot" style="background:${x.color}"></span><span class="legend-name">${escapeHtml(x.name)}</span></div><div style="text-align:right"><div class="legend-amt">${fmt(-x.amt)}</div><span class="legend-pct">${x.pct}%</span></div></div>`).join('')}</div>`
+          : '<div class="empty-state" style="width:100%">Geen uitgaven deze maand</div>'}
+        </div>
+      `;
+    };
+    openSheet('Analyse', build(), body => {
+      const rebind = () => {
+        body.innerHTML = build();
+        body.querySelector('#monthPrev').addEventListener('click', () => { m = monthOffset(m,-1); rebind(); });
+        body.querySelector('#monthNext').addEventListener('click', () => { m = monthOffset(m,1); rebind(); });
+      };
+      body.querySelector('#monthPrev').addEventListener('click', () => { m = monthOffset(m,-1); rebind(); });
+      body.querySelector('#monthNext').addEventListener('click', () => { m = monthOffset(m,1); rebind(); });
+    });
+  }
+
+  /* ---------------- Segmented income/expense ---------------- */
   const segSlider = document.getElementById('segSlider');
   document.querySelectorAll('.seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -721,9 +1268,768 @@
       btn.classList.add('active');
       const isIncome = btn.dataset.seg === 'income';
       segSlider.classList.toggle('income', isIncome);
-      renderTx(isIncome ? incomeData : expenseData, isIncome);
+      currentSeg = isIncome ? 'income' : 'expense';
+      renderTx();
     });
   });
+
+  /* ---------------- Balance hide/show ---------------- */
+  document.getElementById('eyeBtn').addEventListener('click', () => {
+    balanceHidden = !balanceHidden;
+    renderBalance();
+  });
+
+  /* ---------------- Card carousel dots on scroll ---------------- */
+  document.getElementById('cardCarousel').addEventListener('scroll', function(){
+    const idx = Math.round(this.scrollLeft / this.clientWidth);
+    document.querySelectorAll('#cardDots span').forEach((d,i) => d.classList.toggle('on', i === idx));
+  });
+
+  /* ---------------- Money movement core ---------------- */
+  function addTransaction(tx){
+    state.txSeq += 1;
+    state.transactions.unshift(Object.assign({id: state.txSeq, ts: Date.now()}, tx));
+  }
+  function addNotification(title, msg){
+    state.notifSeq += 1;
+    state.notifications.unshift({id: state.notifSeq, title, msg, time: Date.now(), read:false});
+  }
+  function refreshHome(){
+    renderBalance();
+    renderTx();
+    renderAnalytics();
+    renderNotifBadge();
+    renderCards();
+  }
+
+  /* ---------------- Top up ---------------- */
+  document.getElementById('topupBtn').addEventListener('click', openTopUp);
+  function openTopUp(){
+    let amount = 0;
+    const html = `
+      <div class="chip-row" id="topupChips">
+        ${[25,50,100,250,500].map(v => `<button class="chip" data-v="${v}">€${v}</button>`).join('')}
+      </div>
+      <div class="field">
+        <label>Bedrag</label>
+        <input type="number" id="topupAmt" placeholder="0,00" min="0.01" step="0.01" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Bron</label>
+        <select id="topupSource">
+          <option>Externe bankrekening ••1234</option>
+          <option>iDEAL</option>
+          <option>Creditcard ••8290</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="topupConfirm">Opwaarderen</button>
+    `;
+    openSheet('Saldo opwaarderen', html, body => {
+      const input = body.querySelector('#topupAmt');
+      body.querySelectorAll('#topupChips .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          body.querySelectorAll('#topupChips .chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          input.value = chip.dataset.v;
+        });
+      });
+      body.querySelector('#topupConfirm').addEventListener('click', () => {
+        const v = parseFloat(input.value);
+        if(!v || v <= 0){ input.focus(); showToast('Vul een geldig bedrag in'); return; }
+        state.balance += v;
+        addTransaction({type:'income', name:'Saldo opwaarderen', cat: body.querySelector('#topupSource').value, group:'Opwaarderen', amt: v, ic:'€', bg:'linear-gradient(135deg,#00A187,#00725E)'});
+        addNotification('Opwaardering gelukt', fmt(v) + ' is toegevoegd aan je saldo');
+        saveState(); refreshHome(); closeSheet(); vibrate(40);
+        showToast('€' + v.toFixed(2).replace('.',',') + ' opgewaardeerd');
+      });
+    });
+  }
+
+  /* ---------------- Withdraw ---------------- */
+  document.getElementById('withdrawBtn').addEventListener('click', openWithdraw);
+  function openWithdraw(){
+    const html = `
+      <div class="chip-row" id="wdChips">
+        ${[20,50,100,200].map(v => `<button class="chip" data-v="${v}">€${v}</button>`).join('')}
+      </div>
+      <div class="field" id="wdField">
+        <label>Bedrag</label>
+        <input type="number" id="wdAmt" placeholder="0,00" min="0.01" step="0.01" inputmode="decimal">
+        <div class="err">Onvoldoende saldo</div>
+      </div>
+      <div class="hint" style="margin:-8px 0 14px;">Beschikbaar: ${fmt(state.balance)}</div>
+      <button class="btn-primary" id="wdConfirm">Opnemen</button>
+    `;
+    openSheet('Contant opnemen', html, body => {
+      const input = body.querySelector('#wdAmt');
+      const field = body.querySelector('#wdField');
+      body.querySelectorAll('#wdChips .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          body.querySelectorAll('#wdChips .chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          input.value = chip.dataset.v;
+        });
+      });
+      body.querySelector('#wdConfirm').addEventListener('click', () => {
+        const v = parseFloat(input.value);
+        if(!v || v <= 0){ input.focus(); showToast('Vul een geldig bedrag in'); return; }
+        if(v > state.balance){ field.classList.add('invalid'); vibrate(80); return; }
+        field.classList.remove('invalid');
+        state.balance -= v;
+        addTransaction({type:'expense', name:'Contant opgenomen', cat:'Geldautomaat', group:'Overig', amt: -v, ic:'€', bg:'linear-gradient(135deg,#3a3a3a,#111827)'});
+        addNotification('Opname gelukt', fmt(v) + ' is opgenomen van je saldo');
+        saveState(); refreshHome(); closeSheet(); vibrate(40);
+        showToast('€' + v.toFixed(2).replace('.',',') + ' opgenomen');
+      });
+    });
+  }
+
+  /* ---------------- Transfer ---------------- */
+  function openTransfer(){
+    const html = `
+      <div class="field">
+        <label>Naam ontvanger</label>
+        <input type="text" id="trName" placeholder="Bijv. Sanne de Vries">
+      </div>
+      <div class="field">
+        <label>IBAN</label>
+        <input type="text" id="trIban" placeholder="NL00 BANK 0000 0000 00">
+      </div>
+      <div class="field" id="trAmtField">
+        <label>Bedrag</label>
+        <input type="number" id="trAmt" placeholder="0,00" min="0.01" step="0.01" inputmode="decimal">
+        <div class="err">Onvoldoende saldo</div>
+      </div>
+      <div class="field">
+        <label>Omschrijving (optioneel)</label>
+        <textarea id="trNote" placeholder="Waarvoor is deze overschrijving?"></textarea>
+      </div>
+      <div class="hint" style="margin:-8px 0 14px;">Beschikbaar: ${fmt(state.balance)}</div>
+      <button class="btn-primary" id="trConfirm">Overschrijven</button>
+    `;
+    openSheet('Overschrijven', html, body => {
+      body.querySelector('#trConfirm').addEventListener('click', () => {
+        const name = body.querySelector('#trName').value.trim();
+        const iban = body.querySelector('#trIban').value.trim();
+        const amtField = body.querySelector('#trAmtField');
+        const v = parseFloat(body.querySelector('#trAmt').value);
+        if(!name){ body.querySelector('#trName').focus(); showToast('Vul een naam in'); return; }
+        if(!v || v <= 0){ body.querySelector('#trAmt').focus(); showToast('Vul een geldig bedrag in'); return; }
+        if(v > state.balance){ amtField.classList.add('invalid'); vibrate(80); return; }
+        amtField.classList.remove('invalid');
+        state.balance -= v;
+        const note = body.querySelector('#trNote').value.trim();
+        addTransaction({type:'expense', name:'Overschrijving naar ' + name, cat: note || (iban || 'Overschrijving'), group:'Overig', amt: -v, ic: name.charAt(0).toUpperCase(), bg:'linear-gradient(135deg,#48AAA3,#00725E)'});
+        addNotification('Overschrijving verstuurd', fmt(v) + ' naar ' + name);
+        saveState(); refreshHome(); closeSheet(); vibrate(40);
+        showToast('Overschrijving van €' + v.toFixed(2).replace('.',',') + ' gelukt');
+      });
+    });
+  }
+
+  /* ---------------- Contactless ---------------- */
+  function openContactless(){
+    const html = `
+      <div class="toggle-row">
+        <div class="txt"><div class="t">Contactloos betalen</div><div class="s">Betaal met je telefoon of kaart zonder pincode onder €50</div></div>
+        <button class="toggle ${state.contactless?'on':''}" id="clToggle"><span class="knob"></span></button>
+      </div>
+      <div class="toggle-row">
+        <div class="txt"><div class="t">Kaart 1 · Zentra Teal</div><div class="s">${cardNumberMasked(state.cards[0].number)}</div></div>
+        <button class="toggle ${!state.cards[0].frozen?'on':''}" id="c1Toggle"><span class="knob"></span></button>
+      </div>
+      ${state.cards[1] ? `<div class="toggle-row">
+        <div class="txt"><div class="t">Kaart 2 · Zentra Black</div><div class="s">${cardNumberMasked(state.cards[1].number)}</div></div>
+        <button class="toggle ${!state.cards[1].frozen?'on':''}" id="c2Toggle"><span class="knob"></span></button>
+      </div>` : ''}
+      <div class="hint" style="margin-top:14px;">Zet een kaart uit om contactloos betalen tijdelijk te blokkeren zonder de kaart te bevriezen.</div>
+    `;
+    openSheet('Contactloos', html, body => {
+      body.querySelector('#clToggle').addEventListener('click', function(){
+        state.contactless = !state.contactless;
+        this.classList.toggle('on', state.contactless);
+        saveState();
+        showToast('Contactloos betalen ' + (state.contactless ? 'ingeschakeld' : 'uitgeschakeld'));
+      });
+      const bindCardToggle = (sel, idx) => {
+        const el = body.querySelector(sel);
+        if(!el) return;
+        el.addEventListener('click', function(){
+          state.cards[idx].frozen = !state.cards[idx].frozen;
+          this.classList.toggle('on', !state.cards[idx].frozen);
+          saveState(); renderCards();
+          showToast('Kaart ' + (state.cards[idx].frozen ? 'gepauzeerd' : 'actief'));
+        });
+      };
+      bindCardToggle('#c1Toggle', 0);
+      bindCardToggle('#c2Toggle', 1);
+    });
+  }
+
+  /* ---------------- Account details ---------------- */
+  function openAccount(){
+    const html = `
+      <div class="list-row">
+        <div class="list-left"><div class="list-icon">${icon('bank',{size:18})}</div><div><div class="list-title">IBAN</div><div class="list-sub">${state.iban}</div></div></div>
+        <button class="chip" id="copyIban">Kopieer</button>
+      </div>
+      <div class="list-row">
+        <div class="list-left"><div class="list-icon">${icon('hash',{size:18})}</div><div><div class="list-title">BIC / SWIFT</div><div class="list-sub">${state.bic}</div></div></div>
+        <button class="chip" id="copyBic">Kopieer</button>
+      </div>
+      <div class="field" style="margin-top:14px;">
+        <label>Rekeninghouder</label>
+        <input type="text" id="accHolder" value="${escapeHtml(state.profile.name)}">
+      </div>
+      <div class="list-row"><div class="list-title">Rekeningtype</div><div class="list-sub">Zentra Persoonlijk</div></div>
+      <div class="list-row"><div class="list-title">Valuta</div><div class="list-sub">EUR (€)</div></div>
+      <button class="btn-primary" id="accSave">Wijzigingen opslaan</button>
+    `;
+    openSheet('Rekeninggegevens', html, body => {
+      body.querySelector('#copyIban').addEventListener('click', () => copyText(state.iban, 'IBAN gekopieerd'));
+      body.querySelector('#copyBic').addEventListener('click', () => copyText(state.bic, 'BIC gekopieerd'));
+      body.querySelector('#accSave').addEventListener('click', () => {
+        const v = body.querySelector('#accHolder').value.trim();
+        if(v){ state.profile.name = v; saveState(); renderHeader(); renderCards(); showToast('Gegevens opgeslagen'); closeSheet(); }
+      });
+    });
+  }
+  function copyText(text, msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
+    } else {
+      showToast(msg);
+    }
+  }
+
+  /* ---------------- Protection ---------------- */
+  function openProtection(){
+    const items = [
+      {key:'reis', t:'Reisverzekering', s:'Dekking wereldwijd voor medische kosten en bagage'},
+      {key:'aankoop', t:'Aankoopbescherming', s:'30 dagen bescherming tegen diefstal of schade'},
+      {key:'fraude', t:'Fraudedekking', s:'Volledige terugbetaling bij ongeautoriseerde transacties'}
+    ];
+    const html = items.map(it => `
+      <div class="toggle-row">
+        <div class="txt"><div class="t">${it.t}</div><div class="s">${it.s}</div></div>
+        <button class="toggle ${state.protections[it.key]?'on':''}" data-k="${it.key}"><span class="knob"></span></button>
+      </div>
+    `).join('') + '<div class="hint" style="margin-top:14px;">Actieve bescherming is gratis inbegrepen bij je Zentra-account.</div>';
+    openSheet('Bescherming', html, body => {
+      body.querySelectorAll('[data-k]').forEach(btn => {
+        btn.addEventListener('click', function(){
+          const k = this.dataset.k;
+          state.protections[k] = !state.protections[k];
+          this.classList.toggle('on', state.protections[k]);
+          saveState();
+          showToast(this.closest('.toggle-row').querySelector('.t').textContent + (state.protections[k] ? ' ingeschakeld' : ' uitgeschakeld'));
+        });
+      });
+    });
+  }
+
+  /* ---------------- Invest ---------------- */
+  function openInvest(){
+    const build = () => {
+      const rows = state.investHoldings.map(h => `
+        <div class="legend-row" style="margin-bottom:6px;">
+          <div class="legend-left"><span class="dot" style="background:var(--teal-green)"></span><span class="legend-name">${escapeHtml(h.name)}</span></div>
+          <div style="text-align:right"><div class="legend-amt">${fmt(state.invested * h.pct)}</div><span class="legend-pct">${Math.round(h.pct*100)}%</span></div>
+        </div>
+      `).join('');
+      return `
+        <div class="stat-box" style="margin-bottom:18px;">
+          <div class="v">${fmt(state.invested)}</div>
+          <div class="l">Totaal belegd vermogen</div>
+        </div>
+        <div class="legend" style="margin-bottom:16px;">${rows}</div>
+        <div class="field">
+          <label>Extra inleg</label>
+          <input type="number" id="investAmt" placeholder="0,00" min="1" step="1" inputmode="decimal">
+        </div>
+        <div class="hint" style="margin:-8px 0 14px;">Beschikbaar saldo: ${fmt(state.balance)}</div>
+        <button class="btn-primary" id="investConfirm">Inleggen</button>
+      `;
+    };
+    openSheet('Beleggen', build(), body => {
+      body.querySelector('#investConfirm').addEventListener('click', () => {
+        const v = parseFloat(body.querySelector('#investAmt').value);
+        if(!v || v <= 0){ showToast('Vul een geldig bedrag in'); return; }
+        if(v > state.balance){ showToast('Onvoldoende saldo'); vibrate(80); return; }
+        state.balance -= v;
+        state.invested += v;
+        addTransaction({type:'expense', name:'Inleg belegging', cat:'Portefeuille storting', group:'Beleggen', amt:-v, ic:'icon:chart', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)'});
+        addNotification('Inleg verwerkt', fmt(v) + ' toegevoegd aan je portefeuille');
+        saveState(); refreshHome();
+        body.innerHTML = build();
+        body.querySelector('#investConfirm').closest('.sheet-body');
+        showToast('€' + v.toFixed(2).replace('.',',') + ' belegd');
+        openInvest();
+      });
+    });
+  }
+
+  /* ---------------- Flazz ---------------- */
+  function openFlazz(){
+    const build = () => `
+      <div class="card-visual-mini" style="background:linear-gradient(135deg,#FF9900,#C96A00);">
+        <div class="brand" style="font-weight:800;">Flazz e-money</div>
+        <div class="n">${fmt(state.flazzBalance)}</div>
+      </div>
+      <div class="chip-row" id="flazzChips">
+        ${[10,20,50,100].map(v => `<button class="chip" data-v="${v}">€${v}</button>`).join('')}
+      </div>
+      <div class="field">
+        <label>Bedrag</label>
+        <input type="number" id="flazzAmt" placeholder="0,00" min="1" step="1" inputmode="decimal">
+      </div>
+      <div class="hint" style="margin:-8px 0 14px;">Vanaf je saldo: ${fmt(state.balance)}</div>
+      <button class="btn-primary" id="flazzConfirm">Flazz opwaarderen</button>
+    `;
+    openSheet('Flazz', build(), body => {
+      body.querySelectorAll('#flazzChips .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          body.querySelectorAll('#flazzChips .chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          body.querySelector('#flazzAmt').value = chip.dataset.v;
+        });
+      });
+      body.querySelector('#flazzConfirm').addEventListener('click', () => {
+        const v = parseFloat(body.querySelector('#flazzAmt').value);
+        if(!v || v <= 0){ showToast('Vul een geldig bedrag in'); return; }
+        if(v > state.balance){ showToast('Onvoldoende saldo'); vibrate(80); return; }
+        state.balance -= v;
+        state.flazzBalance += v;
+        addTransaction({type:'expense', name:'Flazz opwaarderen', cat:'E-money top-up', group:'Overig', amt:-v, ic:'F', bg:'linear-gradient(135deg,#FF9900,#C96A00)'});
+        saveState(); refreshHome();
+        openFlazz();
+        showToast('Flazz opgewaardeerd met €' + v.toFixed(2).replace('.',','));
+      });
+    });
+  }
+
+  /* ---------------- E-Statement ---------------- */
+  function openEStatement(){
+    const months = [];
+    const base = new Date();
+    for(let i=0;i<6;i++){ months.push(monthOffset(base, -i)); }
+    const html = months.map((m,i) => `
+      <div class="list-row">
+        <div class="list-left"><div class="list-icon">${icon('document',{size:18})}</div><div><div class="list-title" style="text-transform:capitalize;">${monthNames[m.getMonth()]} ${m.getFullYear()}</div><div class="list-sub">Rekeningoverzicht PDF</div></div></div>
+        <button class="chip" data-m="${i}">Download</button>
+      </div>
+    `).join('');
+    openSheet('E-Statement', html, body => {
+      body.querySelectorAll('[data-m]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = months[parseInt(btn.dataset.m,10)];
+          downloadStatement(m);
+        });
+      });
+    });
+  }
+  function downloadStatement(m){
+    const y = m.getFullYear(), mo = m.getMonth();
+    const items = state.transactions.filter(t => { const d = new Date(t.ts); return d.getFullYear()===y && d.getMonth()===mo; })
+      .sort((a,b) => a.ts - b.ts);
+    let text = 'ZENTRA — REKENINGOVERZICHT\n';
+    text += monthNames[mo].toUpperCase() + ' ' + y + '\n';
+    text += 'Rekeninghouder: ' + state.profile.name + '\n';
+    text += 'IBAN: ' + state.iban + '\n';
+    text += '----------------------------------------\n';
+    if(items.length === 0){ text += 'Geen transacties deze maand.\n'; }
+    items.forEach(it => {
+      const d = new Date(it.ts);
+      text += d.toLocaleDateString('nl-NL') + '  ' + it.name.padEnd(30,' ').slice(0,30) + '  ' + fmt(it.amt) + '\n';
+    });
+    text += '----------------------------------------\n';
+    const total = items.reduce((s,x) => s+x.amt, 0);
+    text += 'Netto resultaat: ' + fmt(total) + '\n';
+    const blob = new Blob([text], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'zentra-statement-' + y + '-' + String(mo+1).padStart(2,'0') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast('Statement gedownload');
+  }
+
+  /* ---------------- All menu ---------------- */
+  function openAllMenu(){
+    const rows = [
+      {ic:'card', t:'Kaarten beheren', s:'Bevries, verwijder of voeg kaarten toe', fn: openCardsManage},
+      {ic:'euro', t:'Leningen', s:'Bekijk leenopties en voorwaarden', fn: openLoans},
+      {ic:'headset', t:'Support', s:'Chat met ons of bekijk veelgestelde vragen', fn: openSupport},
+      {ic:'sliders', t:'Instellingen', s:'Beveiliging, meldingen en voorkeuren', fn: openProfile},
+      {ic:'gift', t:'Vrienden uitnodigen', s:'Ontvang €10 per aanmelding', fn: openReferral},
+      {ic:'logout', t:'Uitloggen', s:'Terug naar het vergrendelscherm', fn: doLogout}
+    ];
+    const html = rows.map((r,i) => `
+      <button class="menu-row" data-i="${i}">
+        <div class="ic">${icon(r.ic,{size:19})}</div>
+        <div class="txt"><div class="t">${r.t}</div><div class="s">${r.s}</div></div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    `).join('');
+    openSheet("Alle menu's", html, body => {
+      body.querySelectorAll('[data-i]').forEach(btn => {
+        btn.addEventListener('click', () => { closeSheet(); setTimeout(() => rows[parseInt(btn.dataset.i,10)].fn(), 260); });
+      });
+    });
+  }
+
+  function openLoans(){
+    const html = `
+      <div class="stat-box" style="margin-bottom:18px;"><div class="v">€0,00</div><div class="l">Openstaande lening</div></div>
+      <div class="list-row"><div class="list-title">Persoonlijke lening</div><div class="list-sub">Tot €25.000 · vanaf 4,9%</div></div>
+      <div class="list-row"><div class="list-title">Doorlopend krediet</div><div class="list-sub">Tot €10.000 · flexibel opnemen</div></div>
+      <div class="list-row"><div class="list-title">Hypotheek oriëntatie</div><div class="list-sub">Bereken je maximale hypotheek</div></div>
+      <button class="btn-primary" id="loanClose">Sluiten</button>
+    `;
+    openSheet('Leningen', html, body => body.querySelector('#loanClose').addEventListener('click', closeSheet));
+  }
+  function openSupport(){
+    const html = `
+      <div class="menu-row"><div class="ic">${icon('chat',{size:18})}</div><div class="txt"><div class="t">Live chat</div><div class="s">Gemiddelde reactietijd: 2 min</div></div></div>
+      <div class="menu-row"><div class="ic">${icon('phone',{size:18})}</div><div class="txt"><div class="t">Bel ons</div><div class="s">0800 - 1234 (gratis)</div></div></div>
+      <div class="menu-row"><div class="ic">${icon('mail',{size:18})}</div><div class="txt"><div class="t">E-mail</div><div class="s">support@zentra.nl</div></div></div>
+      <div class="list-row" style="margin-top:10px;"><div class="list-title">Hoe bevries ik mijn kaart?</div></div>
+      <div class="list-row"><div class="list-title">Hoe wijzig ik mijn pincode?</div></div>
+      <div class="list-row"><div class="list-title">Wat zijn de dagelijkse limieten?</div></div>
+      <button class="btn-primary" id="suppClose">Sluiten</button>
+    `;
+    openSheet('Support', html, body => body.querySelector('#suppClose').addEventListener('click', closeSheet));
+  }
+  function openReferral(){
+    const code = 'ZEN-' + state.profile.name.slice(0,3).toUpperCase() + '25';
+    const html = `
+      <div class="center-col">
+        <div class="big-ic">${icon('gift',{size:26})}</div>
+        <div style="font-weight:800;font-size:16px;">Nodig vrienden uit</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Jij en je vriend ontvangen elk €10 zodra ze zich aanmelden</div>
+      </div>
+      <div class="list-row"><div class="list-title">Jouw code</div><div class="list-sub" style="font-weight:800;">${code}</div></div>
+      <button class="btn-primary" id="refCopy">Kopieer code</button>
+    `;
+    openSheet('Vrienden uitnodigen', html, body => {
+      body.querySelector('#refCopy').addEventListener('click', () => copyText(code, 'Code gekopieerd'));
+    });
+  }
+
+  /* ---------------- Cards manage ---------------- */
+  function openCardsManage(){
+    const html = state.cards.map((c,i) => `
+      <div class="list-row">
+        <div class="list-left"><div class="list-icon">${icon('card',{size:18})}</div><div><div class="list-title">Zentra ${c.type === 'teal' ? 'Teal' : c.type === 'black' ? 'Black' : 'Gold'}</div><div class="list-sub">${cardNumberMasked(c.number)} ${c.frozen ? '· Bevroren' : ''}</div></div></div>
+        <button class="chip" data-i="${i}">Beheer</button>
+      </div>
+    `).join('') + `<button class="btn-secondary" id="mngAddCard">+ Nieuwe kaart toevoegen</button>`;
+    openSheet('Kaarten beheren', html, body => {
+      body.querySelectorAll('[data-i]').forEach(btn => {
+        btn.addEventListener('click', () => { closeSheet(); setTimeout(() => openCardDetail(parseInt(btn.dataset.i,10)), 260); });
+      });
+      body.querySelector('#mngAddCard').addEventListener('click', () => { addCard(); closeSheet(); });
+    });
+  }
+
+  function openCardDetail(idx){
+    const c = state.cards[idx];
+    if(!c) return;
+    let revealed = false;
+    const build = () => `
+      <div class="visa-card ${c.type}" style="margin-bottom:18px;">
+        ${c.frozen ? `<div class="frozen-badge">${icon('snowflake',{size:11})} Bevroren</div>` : ''}
+        <div class="brand"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg> Zentra</div>
+        <div class="chip"></div>
+        <div>
+          <div class="number">${revealed ? cardNumberSpaced(c.number) : cardNumberMasked(c.number)}</div>
+          <div class="meta"><span>EXP ${c.exp}</span><span>CVV ${revealed ? '482' : '•••'}</span></div>
+        </div>
+        <div class="bottom-row"><span class="holder">${escapeHtml(c.holder)}</span><span class="visa-logo">VISA</span></div>
+      </div>
+      <button class="btn-secondary" id="revealBtn">${revealed ? 'Verberg kaartnummer' : 'Toon volledig kaartnummer'}</button>
+      <button class="btn-secondary" id="copyNumBtn">Kopieer kaartnummer</button>
+      <div class="toggle-row" style="margin-top:10px;">
+        <div class="txt"><div class="t">Kaart bevriezen</div><div class="s">Blokkeer direct alle betalingen</div></div>
+        <button class="toggle ${c.frozen?'on':''}" id="freezeToggle"><span class="knob"></span></button>
+      </div>
+      <div class="field" style="margin-top:6px;">
+        <label>Besteedlimiet per maand: €${c.limit}</label>
+        <input type="range" id="limitRange" min="500" max="10000" step="100" value="${c.limit}">
+      </div>
+      ${state.cards.length > 1 ? `<button class="btn-secondary btn-danger" id="removeCardBtn">Kaart verwijderen</button>` : ''}
+    `;
+    openSheet('Kaartdetails', build(), body => {
+      const rebind = () => {
+        body.innerHTML = build();
+        bind();
+      };
+      const bind = () => {
+        body.querySelector('#revealBtn').addEventListener('click', () => { revealed = !revealed; vibrate(20); rebind(); });
+        body.querySelector('#copyNumBtn').addEventListener('click', () => copyText(c.number, 'Kaartnummer gekopieerd'));
+        body.querySelector('#freezeToggle').addEventListener('click', () => {
+          c.frozen = !c.frozen; saveState(); renderCards(); rebind();
+          showToast('Kaart ' + (c.frozen ? 'bevroren' : 'geactiveerd'));
+        });
+        body.querySelector('#limitRange').addEventListener('change', (e) => {
+          c.limit = parseInt(e.target.value,10); saveState(); rebind();
+          showToast('Limiet ingesteld op €' + c.limit);
+        });
+        const rm = body.querySelector('#removeCardBtn');
+        if(rm) rm.addEventListener('click', () => {
+          state.cards.splice(idx,1); saveState(); renderCards(); closeSheet();
+          showToast('Kaart verwijderd');
+        });
+      };
+      bind();
+    });
+  }
+
+  /* ---------------- Notifications ---------------- */
+  function openNotifications(){
+    state.notifications.forEach(n => n.read = true);
+    saveState(); renderNotifBadge();
+    const html = state.notifications.length === 0
+      ? '<div class="empty-state">Geen meldingen</div>'
+      : state.notifications.slice().sort((a,b) => b.time - a.time).map(n => `
+        <div class="notif-item">
+          <div class="notif-ic">${icon('bell',{size:18})}</div>
+          <div class="notif-txt">
+            <div class="t">${escapeHtml(n.title)}</div>
+            <div class="m">${escapeHtml(n.msg)}</div>
+            <div class="tm">${dateShort(n.time)} · ${timeShort(n.time)}</div>
+          </div>
+        </div>
+      `).join('');
+    openSheet('Meldingen', html);
+  }
+  document.getElementById('bellBtn').addEventListener('click', openNotifications);
+
+  /* ---------------- Profile ---------------- */
+  function openProfile(){
+    const html = `
+      <div class="center-col">
+        <div class="avatar" style="width:64px;height:64px;font-size:20px;margin-bottom:10px;">
+          <img src="profiel.jpg" alt="" onerror="this.remove();">
+        </div>
+        <div style="font-weight:800;font-size:16px;">${escapeHtml(state.profile.name)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(state.profile.email)}</div>
+      </div>
+      <button class="menu-row" id="mEdit"><div class="ic">${icon('user',{size:19})}</div><div class="txt"><div class="t">Persoonlijke gegevens</div><div class="s">Naam en e-mailadres</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="menu-row" id="mPin"><div class="ic">${icon('lock',{size:19})}</div><div class="txt"><div class="t">Wijzig pincode</div><div class="s">Update je 4-cijferige pincode</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="toggle-row">
+        <div class="txt"><div class="t">Ontgrendelen met Face ID</div><div class="s">Snel inloggen zonder pincode</div></div>
+        <button class="toggle ${state.settings.faceId?'on':''}" id="faceToggle"><span class="knob"></span></button>
+      </div>
+      <button class="menu-row" id="mAbout"><div class="ic">${icon('info',{size:19})}</div><div class="txt"><div class="t">Over Zentra</div><div class="s">Versie 2.0.0</div></div></button>
+      <button class="btn-secondary btn-danger" id="mLogout" style="margin-top:16px;">Uitloggen</button>
+    `;
+    openSheet('Profiel', html, body => {
+      body.querySelector('#mEdit').addEventListener('click', openEditProfile);
+      body.querySelector('#mPin').addEventListener('click', openChangePin);
+      body.querySelector('#faceToggle').addEventListener('click', function(){
+        state.settings.faceId = !state.settings.faceId;
+        this.classList.toggle('on', state.settings.faceId);
+        saveState(); renderFaceIdBtn();
+        showToast('Face ID ' + (state.settings.faceId ? 'ingeschakeld' : 'uitgeschakeld'));
+      });
+      body.querySelector('#mAbout').addEventListener('click', () => showToast('Zentra v2.0.0 — mobile dashboard'));
+      body.querySelector('#mLogout').addEventListener('click', doLogout);
+    });
+  }
+
+  function openEditProfile(){
+    const html = `
+      <div class="field"><label>Naam</label><input type="text" id="epName" value="${escapeHtml(state.profile.name)}"></div>
+      <div class="field"><label>E-mailadres</label><input type="email" id="epEmail" value="${escapeHtml(state.profile.email)}"></div>
+      <button class="btn-primary" id="epSave">Opslaan</button>
+    `;
+    openSheet('Persoonlijke gegevens', html, body => {
+      body.querySelector('#epSave').addEventListener('click', () => {
+        const n = body.querySelector('#epName').value.trim();
+        const e = body.querySelector('#epEmail').value.trim();
+        if(!n || !e){ showToast('Vul alle velden in'); return; }
+        state.profile.name = n; state.profile.email = e;
+        saveState(); renderHeader(); renderCards();
+        showToast('Gegevens opgeslagen'); closeSheet();
+      });
+    });
+  }
+
+  function openChangePin(){
+    const html = `
+      <div class="field"><label>Huidige pincode</label><input type="password" id="pinOld" maxlength="4" inputmode="numeric" placeholder="••••"></div>
+      <div class="field"><label>Nieuwe pincode</label><input type="password" id="pinNew" maxlength="4" inputmode="numeric" placeholder="••••"></div>
+      <div class="field" id="pinConfirmField"><label>Bevestig nieuwe pincode</label><input type="password" id="pinConfirm" maxlength="4" inputmode="numeric" placeholder="••••"><div class="err">Pincodes komen niet overeen</div></div>
+      <button class="btn-primary" id="pinSave">Pincode wijzigen</button>
+    `;
+    openSheet('Wijzig pincode', html, body => {
+      body.querySelector('#pinSave').addEventListener('click', () => {
+        const oldV = body.querySelector('#pinOld').value;
+        const newV = body.querySelector('#pinNew').value;
+        const confV = body.querySelector('#pinConfirm').value;
+        if(oldV !== state.pin){ showToast('Huidige pincode is onjuist'); return; }
+        if(!/^\d{4}$/.test(newV)){ showToast('Nieuwe pincode moet 4 cijfers zijn'); return; }
+        if(newV !== confV){ body.querySelector('#pinConfirmField').classList.add('invalid'); return; }
+        state.pin = newV; saveState();
+        showToast('Pincode succesvol gewijzigd'); closeSheet();
+      });
+    });
+  }
+
+  /* ---------------- Logout ---------------- */
+  function doLogout(){
+    closeSheet();
+    document.body.classList.add('locked');
+    lockScreen.classList.remove('unlocked');
+    lockScreen.style.display = 'flex';
+    entered = '';
+    updateDots();
+    resetFaceId();
+  }
+
+  /* ---------------- Quick action dispatch ---------------- */
+  const actionMap = {
+    transfer: openTransfer,
+    contactless: openContactless,
+    account: openAccount,
+    protection: openProtection,
+    invest: openInvest,
+    flazz: openFlazz,
+    estatement: openEStatement,
+    allmenu: openAllMenu
+  };
+  document.getElementById('quickGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.quick-item');
+    if(!btn) return;
+    vibrate(20);
+    const fn = actionMap[btn.dataset.action];
+    if(fn) fn();
+  });
+  document.getElementById('avatarBtn').addEventListener('click', openProfile);
+
+  /* ---------------- Bottom nav ---------------- */
+  document.getElementById('bottomNav').addEventListener('click', e => {
+    const btn = e.target.closest('.nav-item');
+    if(!btn) return;
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    vibrate(15);
+    const nav = btn.dataset.nav;
+    if(nav === 'home'){ closeSheet(); window.scrollTo({top:0, behavior:'smooth'}); }
+    else if(nav === 'cards'){ openCardsManage(); }
+    else if(nav === 'analytics'){ openAnalyticsSheet(); }
+    else if(nav === 'profile'){ openProfile(); }
+    setTimeout(() => {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === 'home'));
+    }, nav === 'home' ? 0 : 50);
+    if(nav === 'home') document.querySelector('[data-nav="home"]').classList.add('active');
+  });
+
+  /* ---------------- PIN lock screen ---------------- */
+  const lockScreen = document.getElementById('lockScreen');
+  const pinDotsEl = document.getElementById('pinDots');
+  const pinDots = document.querySelectorAll('.pin-dot');
+  const lockError = document.getElementById('lockError');
+  const numpad = document.getElementById('numpadLock');
+  const faceIdBtn = document.getElementById('faceIdBtn');
+  let entered = '';
+
+  function updateDots(){
+    pinDots.forEach((d, i) => d.classList.toggle('filled', i < entered.length));
+  }
+  function wrongPin(){
+    lockError.classList.add('show');
+    pinDots.forEach(d => d.classList.add('err'));
+    pinDotsEl.classList.add('shake');
+    vibrate(120);
+    setTimeout(() => {
+      entered = '';
+      updateDots();
+      pinDots.forEach(d => d.classList.remove('err'));
+      pinDotsEl.classList.remove('shake');
+    }, 420);
+  }
+  function unlock(){
+    lockScreen.classList.add('unlocked');
+    document.body.classList.remove('locked');
+    setTimeout(() => { lockScreen.style.display = 'none'; }, 500);
+  }
+  numpad.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if(!btn || !btn.dataset.key) return;
+    lockError.classList.remove('show');
+    const key = btn.dataset.key;
+    if(key === 'back'){
+      entered = entered.slice(0, -1);
+      updateDots();
+      return;
+    }
+    if(entered.length >= 4) return;
+    entered += key;
+    updateDots();
+    if(entered.length === 4){
+      setTimeout(() => {
+        if(entered === state.pin) unlock();
+        else wrongPin();
+      }, 150);
+    }
+  });
+  function renderFaceIdBtn(){
+    faceIdBtn.style.display = state.settings.faceId ? 'flex' : 'none';
+  }
+  const faceIdCircle = document.getElementById('faceIdCircle');
+  const faceIdLabel = faceIdBtn.querySelector('.faceid-label');
+  const FACEID_ICON = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2M9 10v2M15 10v2M8 16s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function resetFaceId(){
+    faceIdCircle.classList.remove('scanning', 'success');
+    faceIdCircle.innerHTML = FACEID_ICON;
+    faceIdLabel.textContent = 'Ontgrendel met Face ID';
+  }
+  faceIdBtn.addEventListener('click', () => {
+    if(faceIdCircle.classList.contains('scanning') || faceIdCircle.classList.contains('success')) return;
+    faceIdCircle.classList.add('scanning');
+    faceIdLabel.textContent = 'Herkennen…';
+    vibrate(20);
+    setTimeout(() => {
+      faceIdCircle.classList.remove('scanning');
+      faceIdCircle.classList.add('success');
+      faceIdCircle.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      faceIdLabel.textContent = 'Herkend';
+      vibrate(30);
+      setTimeout(unlock, 380);
+    }, 700);
+  });
+
+  /* ---------------- Lock screen live clock ---------------- */
+  function updateLockClock(){
+    const el = document.getElementById('lockClock');
+    if(!el) return;
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mm = String(d.getMinutes()).padStart(2,'0');
+    el.textContent = hh + ':' + mm + ' · ' + dayNames[d.getDay()] + ' ' + d.getDate() + ' ' + monthNames[d.getMonth()];
+  }
+  updateLockClock();
+  setInterval(updateLockClock, 15000);
+
+  /* ---------------- Init ---------------- */
+  function init(){
+    saveState();
+    renderHeader();
+    renderBalance();
+    renderCards();
+    renderNotifBadge();
+    renderTx();
+    renderAnalytics();
+    renderFaceIdBtn();
+  }
+  init();
+
+})();
 </script>
 </body>
 </html>
