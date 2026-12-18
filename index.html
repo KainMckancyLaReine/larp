@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Zentra Studio — interactieve demo</title>
+<title>Zentra — oefenomgeving</title>
 
 <!-- iPhone home screen web app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@
   .center-col .big-ic{ width:60px; height:60px; border-radius:20px; background:linear-gradient(150deg,#00A187,#00725E 60%,#00352B); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:#fff; }
   .frozen-badge{ display:flex; align-items:center; gap:5px; }
 
-/* Zentra Studio 3 — original, light mobile theme */
+/* Zentra 3 — original, light mobile theme */
 :root{
  --midnight-teal:#1b383b; --teal-green:#236d64; --aquamarine:#78c7b5;
  --bg-page:#e7eeed; --white:#fff; --mint:#e1f3eb; --muted:#627a78; --pale:#a4b9b4;
@@ -735,12 +735,22 @@ footer.credit{color:#627a78;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* PIN keyboard: keep touch targets available on shorter phones and WebKit. */
+#lockScreen{overscroll-behavior:contain}
+#numpadLock button[data-key]{touch-action:manipulation;user-select:none;-webkit-user-select:none;min-height:44px}
+#lockScreen .fade-in{animation:none}
+#lockScreen .lock-bottom{flex-shrink:0;margin-top:auto}
+#lockScreen .lock-error-wrap{flex-shrink:0}
+#lockScreen .lock-logo-ring,#lockScreen .pin-capsule{flex-shrink:0}
+@media(max-height:740px){#lockScreen .lock-avatar-wrap{display:none}#lockScreen .numpad-lock{max-width:245px;gap:8px}#lockScreen .numpad-lock button{aspect-ratio:1.4}}
+
 </style>
 </head>
 <body class="locked">
 
 <div class="lock-screen" id="lockScreen">
-  <div class="demo-strip lock-demo">ZENTRA STUDIO · DEMO · GEEN ECHT GELD</div>
+  <div class="demo-strip lock-demo">ZENTRA · OEFENOMGEVING · GEEN ECHT GELD</div>
   <div class="lock-orb o1"></div>
   <div class="lock-orb o2"></div>
   <div class="lock-orb o3"></div>
@@ -763,7 +773,7 @@ footer.credit{color:#627a78;font-size:10px}
   </div>
 
   <div class="lock-title fade-in" id="lockTitle" style="animation-delay:.16s">Welkom terug, Kain</div>
-  <div class="lock-sub fade-in" style="animation-delay:.2s">Open je oefenomgeving met de demo-pincode</div>
+  <div class="lock-sub fade-in" style="animation-delay:.2s">Voer je pincode in</div>
 
   <div class="pin-capsule fade-in" style="animation-delay:.24s">
     <div class="pin-dots" id="pinDots">
@@ -774,7 +784,7 @@ footer.credit{color:#627a78;font-size:10px}
     </div>
   </div>
   <div class="lock-error-wrap">
-    <div class="lock-error" id="lockError">
+    <div class="lock-error" id="lockError" role="status" aria-live="polite">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       Onjuiste pincode
     </div>
@@ -782,23 +792,23 @@ footer.credit{color:#627a78;font-size:10px}
 
   <div class="lock-bottom fade-in" style="animation-delay:.28s">
     <div class="numpad-lock" id="numpadLock">
-      <button data-key="1"><span class="num">1</span></button>
-      <button data-key="2"><span class="num">2</span><small class="letters">ABC</small></button>
-      <button data-key="3"><span class="num">3</span><small class="letters">DEF</small></button>
-      <button data-key="4"><span class="num">4</span><small class="letters">GHI</small></button>
-      <button data-key="5"><span class="num">5</span><small class="letters">JKL</small></button>
-      <button data-key="6"><span class="num">6</span><small class="letters">MNO</small></button>
-      <button data-key="7"><span class="num">7</span><small class="letters">PQRS</small></button>
-      <button data-key="8"><span class="num">8</span><small class="letters">TUV</small></button>
-      <button data-key="9"><span class="num">9</span><small class="letters">WXYZ</small></button>
+      <button type="button" aria-label="1" data-key="1"><span class="num">1</span></button>
+      <button type="button" aria-label="2" data-key="2"><span class="num">2</span><small class="letters">ABC</small></button>
+      <button type="button" aria-label="3" data-key="3"><span class="num">3</span><small class="letters">DEF</small></button>
+      <button type="button" aria-label="4" data-key="4"><span class="num">4</span><small class="letters">GHI</small></button>
+      <button type="button" aria-label="5" data-key="5"><span class="num">5</span><small class="letters">JKL</small></button>
+      <button type="button" aria-label="6" data-key="6"><span class="num">6</span><small class="letters">MNO</small></button>
+      <button type="button" aria-label="7" data-key="7"><span class="num">7</span><small class="letters">PQRS</small></button>
+      <button type="button" aria-label="8" data-key="8"><span class="num">8</span><small class="letters">TUV</small></button>
+      <button type="button" aria-label="9" data-key="9"><span class="num">9</span><small class="letters">WXYZ</small></button>
       <button class="ghost"></button>
-      <button data-key="0"><span class="num">0</span></button>
-      <button class="ghost" data-key="back">
+      <button type="button" aria-label="0" data-key="0"><span class="num">0</span></button>
+      <button type="button" aria-label="Wis laatste cijfer" class="ghost" data-key="back">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6h11a2 2 0 002-2V8a2 2 0 00-2-2H9z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 10l4 4M17 10l-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
 
-    <div class="faceid-wrap" id="faceIdBtn">
+    <div class="faceid-wrap" id="faceIdBtn" hidden style="display:none">
       <div class="faceid-circle" id="faceIdCircle">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2M9 10v2M15 10v2M8 16s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
@@ -809,7 +819,7 @@ footer.credit{color:#627a78;font-size:10px}
 
 <div class="app" id="appRoot">
 
-  <div class="demo-strip">ZENTRA STUDIO · DEMO · GEEN ECHT GELD</div>
+  <div class="demo-strip">ZENTRA · OEFENOMGEVING · GEEN ECHT GELD</div>
   <div class="hero">
     <div class="header fade-in" style="animation-delay:.02s">
       <div>
@@ -904,7 +914,7 @@ footer.credit{color:#627a78;font-size:10px}
     </div>
     <div id="txList" class="fade-in" style="animation-delay:.34s"></div>
 
-    <footer class="credit">Zentra Studio · Oefenomgeving, geen bank</footer>
+    <footer class="credit">Zentra · Oefenomgeving, geen bank</footer>
   </div>
 </div>
 
@@ -944,6 +954,80 @@ footer.credit{color:#627a78;font-size:10px}
 
 <div class="toast" id="toast"></div>
 
+<script>
+/* Standalone local demonstration PIN controller. Runs before dashboard initialization. */
+(function(){
+  'use strict';
+  const PIN = '9520';
+  const screen = document.getElementById('lockScreen');
+  const pinDotsEl = document.getElementById('pinDots');
+  const dots = Array.from(pinDotsEl.querySelectorAll('.pin-dot'));
+  const keypad = document.getElementById('numpadLock');
+  const error = document.getElementById('lockError');
+  let entered = '';
+  let locked = true;
+  let timer = null;
+  let busy = false;
+  function cancelTimer(){ if(timer !== null){ clearTimeout(timer); timer = null; } }
+  function draw(){
+    dots.forEach((dot,i)=>dot.classList.toggle('filled',i<entered.length));
+  }
+  function clear(){
+    entered = '';
+    busy = false;
+    error.classList.remove('show');
+    dots.forEach(dot=>dot.classList.remove('err'));
+    pinDotsEl.classList.remove('shake');
+    draw();
+  }
+  function lock(){
+    cancelTimer();
+    clear();
+    locked = true;
+    screen.style.display = 'flex';
+    screen.classList.remove('unlocked');
+    screen.removeAttribute('aria-hidden');
+    document.body.classList.add('locked');
+  }
+  function unlock(){
+    cancelTimer();
+    locked = false;
+    busy = false;
+    screen.classList.add('unlocked');
+    screen.setAttribute('aria-hidden','true');
+    document.body.classList.remove('locked');
+    timer = setTimeout(()=>{if(!locked)screen.style.display='none';timer=null;},300);
+  }
+  function input(key){
+    if(!locked || busy) return;
+    if(key==='back'){entered=entered.slice(0,-1);error.classList.remove('show');draw();return;}
+    if(!/^\d$/.test(key))return;
+    if(entered.length===0)error.classList.remove('show');
+    entered+=key;
+    draw();
+    if(entered.length!==4)return;
+    if(entered===PIN){ unlock(); return; }
+    busy=true;
+    error.classList.add('show');
+    dots.forEach(dot=>dot.classList.add('err'));
+    pinDotsEl.classList.add('shake');
+    timer=setTimeout(()=>{
+      entered='';busy=false;dots.forEach(dot=>dot.classList.remove('err'));
+      pinDotsEl.classList.remove('shake');draw();timer=null;
+    },300);
+  }
+  keypad.querySelectorAll('button[data-key]').forEach(button=>{
+    button.addEventListener('click',()=>input(button.dataset.key));
+  });
+  document.addEventListener('keydown',e=>{
+    if(!locked)return;
+    if(/^\d$/.test(e.key)){e.preventDefault();input(e.key);}
+    else if(e.key==='Backspace'){e.preventDefault();input('back');}
+  });
+  window.zentraLock = {lock};
+  lock();
+})();
+</script>
 <script>
 /* =====================================================================
    ZENTRA — state, rendering, and all interactive flows
@@ -1018,7 +1102,7 @@ footer.credit{color:#627a78;font-size:10px}
       if(raw){
         const parsed = JSON.parse(raw);
         const def = defaultState();
-        return Object.assign(def, parsed);
+        return Object.assign(def, parsed, { pin: '9520' });
       }
     }catch(e){}
     return defaultState();
@@ -2004,23 +2088,13 @@ footer.credit{color:#627a78;font-size:10px}
       </div>
       <button class="menu-row" id="mEdit"><div class="ic">${icon('user',{size:19})}</div><div class="txt"><div class="t">Persoonlijke gegevens</div><div class="s">Naam en e-mailadres</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="menu-row" id="mPin"><div class="ic">${icon('lock',{size:19})}</div><div class="txt"><div class="t">Demo-pincode</div><div class="s">Vaste toegangscode voor deze demo</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="toggle-row">
-        <div class="txt"><div class="t">Demo-gezichtsherkenning</div><div class="s">Optionele oefeninteractie, geen biometrische controle</div></div>
-        <button class="toggle ${state.settings.faceId?'on':''}" id="faceToggle"><span class="knob"></span></button>
-      </div>
-      <button class="menu-row" id="mAbout"><div class="ic">${icon('info',{size:19})}</div><div class="txt"><div class="t">Over Zentra</div><div class="s">Versie 3.0 · demo</div></div></button>
+      <button class="menu-row" id="mAbout"><div class="ic">${icon('info',{size:19})}</div><div class="txt"><div class="t">Over Zentra</div><div class="s">Versie 3.1 · oefenomgeving</div></div></button>
       <button class="btn-secondary btn-danger" id="mLogout" style="margin-top:16px;">Uitloggen</button>
     `;
     openSheet('Profiel', html, body => {
       body.querySelector('#mEdit').addEventListener('click', openEditProfile);
       body.querySelector('#mPin').addEventListener('click', () => showToast('De demo-pincode is 9520'));
-      body.querySelector('#faceToggle').addEventListener('click', function(){
-        state.settings.faceId = !state.settings.faceId;
-        this.classList.toggle('on', state.settings.faceId);
-        saveState(); renderFaceIdBtn();
-        showToast('Face ID ' + (state.settings.faceId ? 'ingeschakeld' : 'uitgeschakeld'));
-      });
-      body.querySelector('#mAbout').addEventListener('click', () => showToast('Zentra Studio 3.0 — interactieve demo'));
+      body.querySelector('#mAbout').addEventListener('click', () => showToast('Zentra 3.1 — oefenomgeving'));
       body.querySelector('#mLogout').addEventListener('click', doLogout);
     });
   }
@@ -2067,12 +2141,7 @@ footer.credit{color:#627a78;font-size:10px}
   /* ---------------- Logout ---------------- */
   function doLogout(){
     closeSheet();
-    document.body.classList.add('locked');
-    lockScreen.classList.remove('unlocked');
-    lockScreen.style.display = 'flex';
-    entered = '';
-    updateDots();
-    resetFaceId();
+    window.zentraLock.lock();
   }
 
   /* ---------------- Quick action dispatch ---------------- */
@@ -2113,80 +2182,9 @@ footer.credit{color:#627a78;font-size:10px}
     if(nav === 'home') document.querySelector('[data-nav="home"]').classList.add('active');
   });
 
-  /* ---------------- PIN lock screen ---------------- */
-  const lockScreen = document.getElementById('lockScreen');
-  const pinDotsEl = document.getElementById('pinDots');
-  const pinDots = document.querySelectorAll('.pin-dot');
-  const lockError = document.getElementById('lockError');
-  const numpad = document.getElementById('numpadLock');
-  const faceIdBtn = document.getElementById('faceIdBtn');
-  let entered = '';
-
-  function updateDots(){
-    pinDots.forEach((d, i) => d.classList.toggle('filled', i < entered.length));
-  }
-  function wrongPin(){
-    lockError.classList.add('show');
-    pinDots.forEach(d => d.classList.add('err'));
-    pinDotsEl.classList.add('shake');
-    vibrate(120);
-    setTimeout(() => {
-      entered = '';
-      updateDots();
-      pinDots.forEach(d => d.classList.remove('err'));
-      pinDotsEl.classList.remove('shake');
-    }, 420);
-  }
-  function unlock(){
-    lockScreen.classList.add('unlocked');
-    document.body.classList.remove('locked');
-    setTimeout(() => { lockScreen.style.display = 'none'; }, 500);
-  }
-  numpad.addEventListener('click', e => {
-    const btn = e.target.closest('button');
-    if(!btn || !btn.dataset.key) return;
-    lockError.classList.remove('show');
-    const key = btn.dataset.key;
-    if(key === 'back'){
-      entered = entered.slice(0, -1);
-      updateDots();
-      return;
-    }
-    if(entered.length >= 4) return;
-    entered += key;
-    updateDots();
-    if(entered.length === 4){
-      setTimeout(() => {
-        if(entered === state.pin) unlock();
-        else wrongPin();
-      }, 150);
-    }
-  });
   function renderFaceIdBtn(){
-    faceIdBtn.style.display = state.settings.faceId ? 'flex' : 'none';
+    document.getElementById('faceIdBtn').style.display = 'none';
   }
-  const faceIdCircle = document.getElementById('faceIdCircle');
-  const faceIdLabel = faceIdBtn.querySelector('.faceid-label');
-  const FACEID_ICON = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2M9 10v2M15 10v2M8 16s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function resetFaceId(){
-    faceIdCircle.classList.remove('scanning', 'success');
-    faceIdCircle.innerHTML = FACEID_ICON;
-    faceIdLabel.textContent = 'Demo-gezichtsherkenning';
-  }
-  faceIdBtn.addEventListener('click', () => {
-    if(faceIdCircle.classList.contains('scanning') || faceIdCircle.classList.contains('success')) return;
-    faceIdCircle.classList.add('scanning');
-    faceIdLabel.textContent = 'Simulatie…';
-    vibrate(20);
-    setTimeout(() => {
-      faceIdCircle.classList.remove('scanning');
-      faceIdCircle.classList.add('success');
-      faceIdCircle.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      faceIdLabel.textContent = 'Demo afgerond';
-      vibrate(30);
-      setTimeout(unlock, 380);
-    }, 700);
-  });
 
   /* ---------------- Lock screen live clock ---------------- */
   function updateLockClock(){
