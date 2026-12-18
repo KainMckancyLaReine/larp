@@ -2,15 +2,15 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Zentra — oefenomgeving</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Zentra</title>
 
 <!-- iPhone home screen web app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Zentra Demo">
+<meta name="apple-mobile-web-app-title" content="Zentra">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#edf3ee">
+<meta name="theme-color" content="#002220">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 
@@ -595,162 +595,11 @@
   .center-col{ display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 0 20px; }
   .center-col .big-ic{ width:60px; height:60px; border-radius:20px; background:linear-gradient(150deg,#00A187,#00725E 60%,#00352B); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:#fff; }
   .frozen-badge{ display:flex; align-items:center; gap:5px; }
-
-/* Zentra 3 — original, light mobile theme */
-:root{
- --midnight-teal:#1b383b; --teal-green:#236d64; --aquamarine:#78c7b5;
- --bg-page:#e7eeed; --white:#fff; --mint:#e1f3eb; --muted:#627a78; --pale:#a4b9b4;
-}
-html{background:var(--bg-page)}
-body{background:var(--bg-page);color:var(--midnight-teal)}
-.app{background:#f2f5f4;max-width:480px}
-.demo-strip{
- position:sticky;top:0;z-index:20;padding:calc(var(--safe-t) + 10px) 12px 10px;
- background:#203d40;color:#fff;text-align:center;font-size:10px;font-weight:800;
- letter-spacing:.65px;line-height:1.45
-}
-.lock-demo{position:absolute;inset:0 0 auto;z-index:10}
-.hero{
- padding:22px 18px 18px;background:transparent;overflow:visible
-}
-.hero::before,.hero::after{display:none}
-.header{margin-bottom:20px;align-items:center}
-.header h1{font-size:23px;font-weight:800;letter-spacing:-.7px;color:var(--midnight-teal)}
-.header .sub{font-size:12px;color:var(--muted)}
-.avatar,.bell-btn{height:42px;width:42px;background:#fff;border:1px solid #dfe8e6;box-shadow:none;color:#236d64;backdrop-filter:none}
-.avatar-initials{font-size:13px;font-weight:800;letter-spacing:-.3px}
-.bell-btn svg path[fill="white"]{fill:#236d64}.bell-btn svg path[stroke="white"]{stroke:#236d64}
-.bell-dot{border-color:white;box-shadow:none}
-.hero>.fade-in:nth-child(2){
- background:linear-gradient(120deg,#d9eee2 0%,#dcece8 62%,#d9e7f2 100%);
- border:1px solid #d4e5e0;border-radius:26px;padding:22px
-}
-.balance-label{color:#456461;font-size:13px}
-.balance-amount .amt{font-size:clamp(28px,8.4vw,36px);color:var(--midnight-teal);background:none;-webkit-text-fill-color:currentColor;letter-spacing:-1.6px}
-.eye-btn svg path{stroke:#456461!important}
-.balance-actions{gap:9px;margin-top:20px}
-.round-action{
- background:#fff;border:1px solid #d7e8e1;color:#225f57;padding:10px 8px;gap:6px;min-height:44px;
- font-size:11.5px;box-shadow:none;backdrop-filter:none;border-radius:13px
-}
-.round-action .circle{background:#236d64;width:24px;height:24px}
-.round-action:active{background:#e8f4ec}
-.card-carousel{padding:0 0 4px;margin:18px 0 0;gap:12px;scroll-padding-left:0}
-.visa-card{flex-basis:78%;border-radius:23px;box-shadow:none;aspect-ratio:1.94;border:1px solid rgba(30,60,55,.1)}
-.visa-card.teal{background:linear-gradient(120deg,#215d56,#427d71)}
-.visa-card.black{background:linear-gradient(120deg,#444b62,#232e43)}
-.visa-card.gold{background:linear-gradient(120deg,#7e8062,#545d48)}
-.visa-card .chip{box-shadow:none;background:#d3d9b8}
-.visa-card .brand{font-size:13px}.visa-card .number{font-size:19px;letter-spacing:.8px}
-.visa-card .meta{font-size:9px}.visa-card .visa-logo{font-size:12px;font-style:normal;letter-spacing:1px}
-.add-card-btn{flex-basis:78%;aspect-ratio:1.94;background:#fff;border:1px dashed #cadbd7}
-.dots{padding:12px 0 0}.dots span{background:#c9d8d4}.dots span.on{background:#236d64}
-.sheet{background:transparent;border-radius:0;padding:0 18px calc(var(--safe-b) + 110px)}
-.quick-grid{padding:19px 9px;background:white;border-radius:23px;border:1px solid #e3ebe8;gap:19px 2px}
-.quick-item .circle{width:45px;height:45px;border-radius:16px;background:#e6f4ee;box-shadow:none}
-.quick-item:nth-child(3n+2) .circle{background:#e4ecfb}.quick-item:nth-child(3n+3) .circle{background:#eee9f8}
-.quick-item .circle svg [stroke="white"]{stroke:#236d64}
-.quick-item:nth-child(3n+2) .circle svg [stroke="white"]{stroke:#3d5f86}
-.quick-item:nth-child(3n+3) .circle svg [stroke="white"]{stroke:#6b5388}
-.quick-item span{font-size:10px;font-weight:700}
-.analytics-card{background:white;border:1px solid #e1e9e6;box-shadow:none;border-radius:23px;margin-top:17px;padding:18px}
-.analytics-head h3,.section-head h3{font-size:17px;font-weight:800}
-.month-pill{background:#e6f3ee;color:#236d64}
-.donut-wrap{filter:none}
-.section-head{margin:23px 4px 12px}
-.segmented{background:#e4ebe9;border-radius:14px;padding:4px;margin:0 0 12px}
-.segmented-slider{background:#fff;box-shadow:0 2px 6px #203d4010;top:4px;bottom:4px;left:4px;border-radius:10px}
-.segmented button.active{color:#236d64}
-#txList{background:white;border:1px solid #e0e9e5;border-radius:22px;padding:7px 12px 14px}
-.day-label{padding:4px 6px;margin:13px 0 2px}
-.tx-row{margin:0;padding:11px 6px;width:100%;border-radius:12px;border-bottom:1px solid #edf2f0}
-.tx-row:last-child{border-bottom:0}
-.tx-icon{box-shadow:none;width:39px;height:39px;border-radius:13px}
-.tx-name,.tx-cat{overflow-wrap:anywhere}.tx-cat{max-width:110px}
-.tx-name{font-size:12.5px}.tx-sub,.tx-cat{font-size:10.5px}
-footer.credit{color:#627a78;font-size:10px}
-.bottom-nav{
- left:12px;right:12px;bottom:calc(var(--safe-b) + 10px);max-width:456px;margin:0 auto;
- background:rgba(255,255,255,.92);border:1px solid #e0ebe6;box-shadow:0 8px 26px #173a3820;
- border-radius:24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
- padding:7px;gap:3px
-}
-.nav-item{padding:9px 5px;border-radius:18px;gap:4px;color:#637c78;min-height:49px}
-.nav-item.active{color:#226d64;background:#e2f2eb}
-.nav-item span{font-size:10.5px}
-.sheet-panel{background:#f7f9f8;border-radius:27px 27px 0 0}
-.sheet-body{padding-bottom:calc(var(--safe-b) + 22px);min-height:0;overflow-y:auto}
-.sheet-demo-notice{margin:8px 18px 0;flex-shrink:0}
-.sheet-head{border-bottom:1px solid #dae7e2}
-.sheet-head h2{color:#203d40;font-size:19px;line-height:1.3}
-.demo-notice{
- border:1px solid #e2ce96;background:#fff8e4;color:#66521f;border-radius:13px;
- padding:12px;font-size:11.5px;line-height:1.5;font-weight:700;margin-bottom:16px
-}
-.field input,.field select,.field textarea{background:#fff;border:1px solid #dce6e2;color:#1b383b;min-height:46px;font-size:16px}
-.field label{color:#425d59}
-.btn-primary{background:#236d64;box-shadow:none;border:0;border-radius:14px;min-height:48px}
-.btn-secondary{border-radius:14px;min-height:44px}
-.chip.active,.toggle.on{background:#236d64}
-.menu-row .ic{background:#e0f0e9;color:#236d64;box-shadow:none}
-.menu-row .ic svg [stroke="white"]{stroke:#236d64}
-.transfer-intro{display:flex;flex-direction:column;gap:6px;border-radius:21px;padding:20px;background:#e3f1e9;margin-bottom:19px}
-.transfer-intro strong{font-size:30px;letter-spacing:-1px}
-.transfer-kicker{font-size:12px;font-weight:700;color:#53716c}
-.transfer-account{font-size:13px;font-weight:700}
-.demo-success{padding:22px 16px;text-align:center;background:#fff;border:1px solid #e0e9e4;border-radius:21px;line-height:1.5}
-.demo-success h3{font-size:20px;margin:10px 0}
-.demo-success p{font-size:13px;color:#53716c}
-.demo-check{display:grid;place-items:center;margin:auto;background:#d9efe3;color:#236d64;width:58px;height:58px;border-radius:19px;font-size:29px;font-weight:bold}
-.demo-timing{margin:17px 0;padding:14px;background:#eff5f1;border-radius:12px;font-size:13px}
-.lock-screen{
- background:linear-gradient(150deg,#edf5ed,#dfeee8 55%,#dbe6f2);color:#1b383b;
- padding:calc(var(--safe-t) + 59px) 26px calc(var(--safe-b) + 20px);
- overflow:auto
-}
-.lock-orb{display:none}
-.lock-time-row{color:#456461;background:#ffffffa8;border:1px solid #d8e6df}
-.lock-logo-ring{margin-top:16px}.lock-logo-ring::before,.lock-avatar-wrap::before{display:none}
-.lock-logo{background:#236d64;box-shadow:none;border-radius:20px}
-.lock-avatar-wrap{margin-top:12px;width:47px;height:47px}
-.lock-avatar{display:grid;place-items:center;background:#fff;color:#236d64;width:47px;height:47px;border:1px solid #d4e3de;box-shadow:none}
-.lock-title{color:#1b383b;margin-top:12px;font-size:22px}
-.lock-sub{color:#54716b;text-align:center;line-height:1.5}
-.pin-capsule{margin-top:19px;border:1px solid #d8e7df;background:#ffffff8c}
-.pin-dot{border-color:#9bbdb4}.pin-dot.filled{background:#236d64;border-color:#236d64;box-shadow:none}
-.lock-error{color:#8e302d;background:#ffe5e1}
-.numpad-lock{max-width:275px;gap:10px}
-.numpad-lock button{background:#fff;border:1px solid #d7e5df;color:#1b383b;aspect-ratio:1.17;border-radius:19px;backdrop-filter:none}
-.numpad-lock button .num{font-size:23px;font-weight:750}
-.numpad-lock button .letters{color:#788f8a}
-.numpad-lock button:active{background:#d6eae0}
-.numpad-lock .ghost svg [stroke="white"]{stroke:#236d64}
-.faceid-wrap{margin-top:11px}.faceid-circle{background:#236d64}
-.faceid-label{color:#54716b}
-@media(max-height:680px){
- .lock-screen{padding-top:calc(var(--safe-t) + 50px)}
- .lock-avatar-wrap{display:none}.lock-logo-ring{margin-top:9px;width:52px;height:52px}.lock-logo{width:49px;height:49px}
- .lock-title{font-size:19px}.pin-capsule{margin-top:12px;padding:12px 24px}
- .numpad-lock{max-width:245px;gap:8px}.lock-error-wrap{height:26px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-
-/* PIN keyboard: keep touch targets available on shorter phones and WebKit. */
-#lockScreen{overscroll-behavior:contain}
-#numpadLock button[data-key]{touch-action:manipulation;user-select:none;-webkit-user-select:none;min-height:44px}
-#lockScreen .fade-in{animation:none}
-#lockScreen .lock-bottom{flex-shrink:0;margin-top:auto}
-#lockScreen .lock-error-wrap{flex-shrink:0}
-#lockScreen .lock-logo-ring,#lockScreen .pin-capsule{flex-shrink:0}
-@media(max-height:740px){#lockScreen .lock-avatar-wrap{display:none}#lockScreen .numpad-lock{max-width:245px;gap:8px}#lockScreen .numpad-lock button{aspect-ratio:1.4}}
-
 </style>
 </head>
 <body class="locked">
 
 <div class="lock-screen" id="lockScreen">
-  <div class="demo-strip lock-demo">ZENTRA · OEFENOMGEVING · GEEN ECHT GELD</div>
   <div class="lock-orb o1"></div>
   <div class="lock-orb o2"></div>
   <div class="lock-orb o3"></div>
@@ -768,7 +617,7 @@ footer.credit{color:#627a78;font-size:10px}
 
   <div class="lock-avatar-wrap fade-in" style="animation-delay:.12s">
     <div class="lock-avatar">
-      <span class="avatar-initials">KL</span>
+      <img src="profiel.jpg" alt="" onerror="this.parentElement.parentElement.style.display='none';">
     </div>
   </div>
 
@@ -784,7 +633,7 @@ footer.credit{color:#627a78;font-size:10px}
     </div>
   </div>
   <div class="lock-error-wrap">
-    <div class="lock-error" id="lockError" role="status" aria-live="polite">
+    <div class="lock-error" id="lockError">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       Onjuiste pincode
     </div>
@@ -792,34 +641,33 @@ footer.credit{color:#627a78;font-size:10px}
 
   <div class="lock-bottom fade-in" style="animation-delay:.28s">
     <div class="numpad-lock" id="numpadLock">
-      <button type="button" aria-label="1" data-key="1"><span class="num">1</span></button>
-      <button type="button" aria-label="2" data-key="2"><span class="num">2</span><small class="letters">ABC</small></button>
-      <button type="button" aria-label="3" data-key="3"><span class="num">3</span><small class="letters">DEF</small></button>
-      <button type="button" aria-label="4" data-key="4"><span class="num">4</span><small class="letters">GHI</small></button>
-      <button type="button" aria-label="5" data-key="5"><span class="num">5</span><small class="letters">JKL</small></button>
-      <button type="button" aria-label="6" data-key="6"><span class="num">6</span><small class="letters">MNO</small></button>
-      <button type="button" aria-label="7" data-key="7"><span class="num">7</span><small class="letters">PQRS</small></button>
-      <button type="button" aria-label="8" data-key="8"><span class="num">8</span><small class="letters">TUV</small></button>
-      <button type="button" aria-label="9" data-key="9"><span class="num">9</span><small class="letters">WXYZ</small></button>
+      <button data-key="1"><span class="num">1</span></button>
+      <button data-key="2"><span class="num">2</span><small class="letters">ABC</small></button>
+      <button data-key="3"><span class="num">3</span><small class="letters">DEF</small></button>
+      <button data-key="4"><span class="num">4</span><small class="letters">GHI</small></button>
+      <button data-key="5"><span class="num">5</span><small class="letters">JKL</small></button>
+      <button data-key="6"><span class="num">6</span><small class="letters">MNO</small></button>
+      <button data-key="7"><span class="num">7</span><small class="letters">PQRS</small></button>
+      <button data-key="8"><span class="num">8</span><small class="letters">TUV</small></button>
+      <button data-key="9"><span class="num">9</span><small class="letters">WXYZ</small></button>
       <button class="ghost"></button>
-      <button type="button" aria-label="0" data-key="0"><span class="num">0</span></button>
-      <button type="button" aria-label="Wis laatste cijfer" class="ghost" data-key="back">
+      <button data-key="0"><span class="num">0</span></button>
+      <button class="ghost" data-key="back">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6h11a2 2 0 002-2V8a2 2 0 00-2-2H9z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 10l4 4M17 10l-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
 
-    <div class="faceid-wrap" id="faceIdBtn" hidden style="display:none">
+    <div class="faceid-wrap" id="faceIdBtn">
       <div class="faceid-circle" id="faceIdCircle">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2M9 10v2M15 10v2M8 16s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <span class="faceid-label">Demo-gezichtsherkenning</span>
+      <span class="faceid-label">Ontgrendel met Face ID</span>
     </div>
   </div>
 </div>
 
 <div class="app" id="appRoot">
 
-  <div class="demo-strip">ZENTRA · OEFENOMGEVING · GEEN ECHT GELD</div>
   <div class="hero">
     <div class="header fade-in" style="animation-delay:.02s">
       <div>
@@ -828,7 +676,7 @@ footer.credit{color:#627a78;font-size:10px}
       </div>
       <div class="header-right">
         <button class="avatar" id="avatarBtn">
-          <span class="avatar-initials">KL</span>
+          <img src="profiel.jpg" alt="" onerror="this.remove(); document.getElementById('avatarBtn').textContent='K';">
         </button>
         <button class="bell-btn" id="bellBtn">
           <span class="bell-dot" id="bellDot"></span>
@@ -838,7 +686,7 @@ footer.credit{color:#627a78;font-size:10px}
     </div>
 
     <div class="fade-in" style="animation-delay:.08s">
-      <div class="balance-label">Oefensaldo</div>
+      <div class="balance-label">Portemonnee saldo</div>
       <div class="balance-amount">
         <span class="amt" id="balanceAmt">€0,00</span>
         <button class="eye-btn" id="eyeBtn">
@@ -866,7 +714,7 @@ footer.credit{color:#627a78;font-size:10px}
     <div class="quick-grid fade-in" style="animation-delay:.18s" id="quickGrid">
       <button class="quick-item" data-action="transfer">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 8h13M13 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16H7M11 20l-4-4 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span>Overboeken</span>
+        <span>Overschrijven</span>
       </button>
       <button class="quick-item" data-action="contactless">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2" stroke="white" stroke-width="1.8"/><path d="M11 18h2" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div>
@@ -886,11 +734,11 @@ footer.credit{color:#627a78;font-size:10px}
       </button>
       <button class="quick-item" data-action="flazz">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="white" stroke-width="1.8"/><path d="M2 10h20" stroke="white" stroke-width="1.8"/></svg></div>
-        <span>Oefenpas</span>
+        <span>Flazz</span>
       </button>
       <button class="quick-item" data-action="estatement">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M6 2h9l3 3v17H6z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <span>Overzichten</span>
+        <span>E-Statement</span>
       </button>
       <button class="quick-item" data-action="allmenu">
         <div class="circle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/></svg></div>
@@ -908,20 +756,20 @@ footer.credit{color:#627a78;font-size:10px}
 
     <div class="section-head fade-in" style="animation-delay:.28s"><h3>Transacties</h3><button class="see-all" id="seeAllBtn">Alles →</button></div>
     <div class="segmented fade-in" style="animation-delay:.3s">
-      <div class="segmented-slider income" id="segSlider"></div>
+      <div class="segmented-slider" id="segSlider"></div>
       <button class="seg-btn" data-seg="income">Inkomsten</button>
       <button class="seg-btn active" data-seg="expense">Uitgaven</button>
     </div>
     <div id="txList" class="fade-in" style="animation-delay:.34s"></div>
 
-    <footer class="credit">Zentra · Oefenomgeving, geen bank</footer>
+    <footer class="credit">Zentra · mobile dashboard</footer>
   </div>
 </div>
 
 <div class="bottom-nav" id="bottomNav">
   <button class="nav-item active" data-nav="home">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a2 2 0 01-2 2H6a2 2 0 01-2-2v-9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    <span>Overzicht</span>
+    <span>Home</span>
   </button>
   <button class="nav-item" data-nav="cards">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -947,87 +795,12 @@ footer.credit{color:#627a78;font-size:10px}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="#002220" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <div class="demo-notice sheet-demo-notice" role="note">OEFENOMGEVING — fictieve gegevens. Geen geld, bankkoppeling of betaalbewijs.</div>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script>
-/* Standalone local demonstration PIN controller. Runs before dashboard initialization. */
-(function(){
-  'use strict';
-  const PIN = '9520';
-  const screen = document.getElementById('lockScreen');
-  const pinDotsEl = document.getElementById('pinDots');
-  const dots = Array.from(pinDotsEl.querySelectorAll('.pin-dot'));
-  const keypad = document.getElementById('numpadLock');
-  const error = document.getElementById('lockError');
-  let entered = '';
-  let locked = true;
-  let timer = null;
-  let busy = false;
-  function cancelTimer(){ if(timer !== null){ clearTimeout(timer); timer = null; } }
-  function draw(){
-    dots.forEach((dot,i)=>dot.classList.toggle('filled',i<entered.length));
-  }
-  function clear(){
-    entered = '';
-    busy = false;
-    error.classList.remove('show');
-    dots.forEach(dot=>dot.classList.remove('err'));
-    pinDotsEl.classList.remove('shake');
-    draw();
-  }
-  function lock(){
-    cancelTimer();
-    clear();
-    locked = true;
-    screen.style.display = 'flex';
-    screen.classList.remove('unlocked');
-    screen.removeAttribute('aria-hidden');
-    document.body.classList.add('locked');
-  }
-  function unlock(){
-    cancelTimer();
-    locked = false;
-    busy = false;
-    screen.classList.add('unlocked');
-    screen.setAttribute('aria-hidden','true');
-    document.body.classList.remove('locked');
-    timer = setTimeout(()=>{if(!locked)screen.style.display='none';timer=null;},300);
-  }
-  function input(key){
-    if(!locked || busy) return;
-    if(key==='back'){entered=entered.slice(0,-1);error.classList.remove('show');draw();return;}
-    if(!/^\d$/.test(key))return;
-    if(entered.length===0)error.classList.remove('show');
-    entered+=key;
-    draw();
-    if(entered.length!==4)return;
-    if(entered===PIN){ unlock(); return; }
-    busy=true;
-    error.classList.add('show');
-    dots.forEach(dot=>dot.classList.add('err'));
-    pinDotsEl.classList.add('shake');
-    timer=setTimeout(()=>{
-      entered='';busy=false;dots.forEach(dot=>dot.classList.remove('err'));
-      pinDotsEl.classList.remove('shake');draw();timer=null;
-    },300);
-  }
-  keypad.querySelectorAll('button[data-key]').forEach(button=>{
-    button.addEventListener('click',()=>input(button.dataset.key));
-  });
-  document.addEventListener('keydown',e=>{
-    if(!locked)return;
-    if(/^\d$/.test(e.key)){e.preventDefault();input(e.key);}
-    else if(e.key==='Backspace'){e.preventDefault();input('back');}
-  });
-  window.zentraLock = {lock};
-  lock();
-})();
-</script>
 <script>
 /* =====================================================================
    ZENTRA — state, rendering, and all interactive flows
@@ -1036,7 +809,7 @@ footer.credit{color:#627a78;font-size:10px}
   'use strict';
 
   /* ---------------- State ---------------- */
-  const LS_KEY = 'zentraStudio_demo_v3';
+  const LS_KEY = 'zentraState_v1';
 
   const monthNames = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
   const dayNames = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
@@ -1055,41 +828,41 @@ footer.credit{color:#627a78;font-size:10px}
       flazzBalance: 45.50,
       invested: 8000.00,
       investHoldings: [
-        {name:'Voorbeeld groeifonds', pct:0.55},
+        {name:'Vanguard Growth Fund', pct:0.55},
         {name:'ETF Wereldwijd', pct:0.30},
         {name:'Staatsobligaties', pct:0.15}
       ],
-      pin: '9520',
-      profile: { name:'Kain La Reine', email:'kain@example.invalid' },
-      iban: 'ZEN-DEMO-001',
-      bic: 'DEMO — NIET GELDIG',
+      pin: '1925',
+      profile: { name:'Kain', email:'kain@zentra.nl' },
+      iban: 'NL91 ZENT 0417 1643 00',
+      bic: 'ZENTNL2A',
       contactless: true,
       protections: { reis:true, aankoop:true, fraude:true },
-      settings: { faceId:false },
+      settings: { faceId:true },
       cards: [
-        {id:1, type:'teal', number:'DEMO-KAART-0001', holder:'Kain La Reine', exp:'08/29', frozen:false, limit:5000},
-        {id:2, type:'black', number:'DEMO-KAART-0002', holder:'Kain La Reine', exp:'11/28', frozen:false, limit:8000}
+        {id:1, type:'teal', number:'4532889011234289', holder:'Kain', exp:'08/29', frozen:false, limit:5000},
+        {id:2, type:'black', number:'5412773499817731', holder:'Kain', exp:'11/28', frozen:false, limit:8000}
       ],
       notifications: [
-        {id:3, title:'Voorbeeldbetaling', msg:'Je Voorbeeldstreaming abonnement is verlengd voor €292,16', time:tsForDaysAgo(2,9,15), read:true},
-        {id:2, title:'Voorbeelddividend', msg:'€142,30 voorbeelddividend is bijgeschreven', time:tsForDaysAgo(3,10,0), read:false},
-        {id:1, title:'Beveiliging', msg:'Voorbeeldmelding van een demo-login', time:tsForDaysAgo(0,7,45), read:false}
+        {id:3, title:'Betaling gelukt', msg:'Je Netflix abonnement is verlengd voor €292,16', time:tsForDaysAgo(2,9,15), read:true},
+        {id:2, title:'Dividend ontvangen', msg:'€142,30 dividend van Vanguard is bijgeschreven', time:tsForDaysAgo(3,10,0), read:false},
+        {id:1, title:'Beveiliging', msg:'Nieuwe login gedetecteerd op iPhone 15', time:tsForDaysAgo(0,7,45), read:false}
       ],
       notifSeq: 4,
       txSeq: 100,
       transactions: [
-        {id:1, type:'expense', name:'Voorbeeldwinkel', cat:'Winkelbestelling', group:'Overig', amt:-269.77, ts:tsForDaysAgo(0,12,42), ic:'A', bg:'linear-gradient(135deg,#FFB020,#FF9900)'},
-        {id:2, type:'expense', name:'Voorbeeld groeifonds', cat:'Automatische overschrijving', group:'Beleggen', amt:-1308.60, ts:tsForDaysAgo(0,8,20), ic:'V', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)'},
-        {id:3, type:'expense', name:'Voorbeeldreizen', cat:'Reisboeking', group:'Vervoer', amt:-1337.23, ts:tsForDaysAgo(1,22,10), ic:'icon:plane', bg:'linear-gradient(135deg,#3a3a3a,#111827)'},
-        {id:4, type:'expense', name:'Voorbeeldstreaming', cat:'Abonnement', group:'Abonnementen', amt:-292.16, ts:tsForDaysAgo(1,9,15), ic:'N', bg:'linear-gradient(135deg,#F5333F,#E50914)'},
-        {id:5, type:'expense', name:'Huur — Voorbeeldwoning', cat:'Vaste maandelijkse order', group:'Wonen', amt:-934.13, ts:tsForDaysAgo(2,18,5), ic:'icon:building', bg:'linear-gradient(135deg,#14A794,#0F766E)'},
-        {id:6, type:'expense', name:'Voorbeeldrestaurant', cat:'Diner', group:'Eten', amt:-78.90, ts:tsForDaysAgo(2,20,15), ic:'icon:utensils', bg:'linear-gradient(135deg,#FF8A5C,#E85D3D)'},
-        {id:7, type:'expense', name:'Voorbeeldsupermarkt', cat:'Boodschappen', group:'Boodschappen', amt:-186.40, ts:tsForDaysAgo(3,17,12), ic:'AH', bg:'linear-gradient(135deg,#3FBF3F,#1E9E1E)'},
-        {id:8, type:'expense', name:'Voorbeeldmuziek', cat:'Abonnement verlenging', group:'Abonnementen', amt:-947.81, ts:tsForDaysAgo(4,7,0), ic:'S', bg:'linear-gradient(135deg,#2FE076,#1DB954)'},
-        {id:9, type:'expense', name:'Voorbeeldvervoer', cat:'POS betaling', group:'Vervoer', amt:-1268.97, ts:tsForDaysAgo(6,14,33), ic:'U', bg:'linear-gradient(135deg,#333,#000)'},
-        {id:10, type:'income', name:'Salaris — Voorbeeldwerkgever', cat:'Maandelijkse betaling', group:'Salaris', amt:8500.00, ts:tsForDaysAgo(0,9,0), ic:'€', bg:'linear-gradient(135deg,#00A187,#00725E)'},
+        {id:1, type:'expense', name:'Amazon Marketplace', cat:'Winkelbestelling', group:'Overig', amt:-269.77, ts:tsForDaysAgo(0,12,42), ic:'A', bg:'linear-gradient(135deg,#FFB020,#FF9900)', logo:'amazon'},
+        {id:2, type:'expense', name:'Vanguard Growth Fund', cat:'Automatische overschrijving', group:'Beleggen', amt:-1308.60, ts:tsForDaysAgo(0,8,20), ic:'V', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)', logo:'vanguard'},
+        {id:3, type:'expense', name:'Delta Airlines', cat:'Reisboeking', group:'Vervoer', amt:-1337.23, ts:tsForDaysAgo(1,22,10), ic:'icon:plane', bg:'linear-gradient(135deg,#3a3a3a,#111827)'},
+        {id:4, type:'expense', name:'Netflix', cat:'Abonnement', group:'Abonnementen', amt:-292.16, ts:tsForDaysAgo(1,9,15), ic:'N', bg:'linear-gradient(135deg,#F5333F,#E50914)', logo:'netflix'},
+        {id:5, type:'expense', name:'Huur — City Apartments', cat:'Vaste maandelijkse order', group:'Wonen', amt:-934.13, ts:tsForDaysAgo(2,18,5), ic:'icon:building', bg:'linear-gradient(135deg,#14A794,#0F766E)'},
+        {id:6, type:'expense', name:'Restaurant De Kroon', cat:'Diner', group:'Eten', amt:-78.90, ts:tsForDaysAgo(2,20,15), ic:'icon:utensils', bg:'linear-gradient(135deg,#FF8A5C,#E85D3D)'},
+        {id:7, type:'expense', name:'Albert Heijn', cat:'Boodschappen', group:'Boodschappen', amt:-186.40, ts:tsForDaysAgo(3,17,12), ic:'AH', bg:'linear-gradient(135deg,#3FBF3F,#1E9E1E)'},
+        {id:8, type:'expense', name:'Spotify Premium', cat:'Abonnement verlenging', group:'Abonnementen', amt:-947.81, ts:tsForDaysAgo(4,7,0), ic:'S', bg:'linear-gradient(135deg,#2FE076,#1DB954)', logo:'spotify'},
+        {id:9, type:'expense', name:'Uber Rides', cat:'POS betaling', group:'Vervoer', amt:-1268.97, ts:tsForDaysAgo(6,14,33), ic:'U', bg:'linear-gradient(135deg,#333,#000)', logo:'uber'},
+        {id:10, type:'income', name:'Salaris — Zentra Corp', cat:'Maandelijkse betaling', group:'Salaris', amt:8500.00, ts:tsForDaysAgo(0,9,0), ic:'€', bg:'linear-gradient(135deg,#00A187,#00725E)'},
         {id:11, type:'income', name:'Freelance Project', cat:'Factuur betaald', group:'Freelance', amt:620.00, ts:tsForDaysAgo(1,16,20), ic:'F', bg:'linear-gradient(135deg,#6FC7BE,#48AAA3)'},
-        {id:12, type:'income', name:'Voorbeelddividend', cat:'Beleggingsopbrengst', group:'Beleggen', amt:142.30, ts:tsForDaysAgo(3,10,0), ic:'V', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)'}
+        {id:12, type:'income', name:'Dividend Vanguard', cat:'Beleggingsopbrengst', group:'Beleggen', amt:142.30, ts:tsForDaysAgo(3,10,0), ic:'V', bg:'linear-gradient(135deg,#9F6BF0,#7C3AED)', logo:'vanguard'}
       ]
     };
   }
@@ -1102,7 +875,7 @@ footer.credit{color:#627a78;font-size:10px}
       if(raw){
         const parsed = JSON.parse(raw);
         const def = defaultState();
-        return Object.assign(def, parsed, { pin: '9520' });
+        return Object.assign(def, parsed);
       }
     }catch(e){}
     return defaultState();
@@ -1155,7 +928,6 @@ footer.credit{color:#627a78;font-size:10px}
 
   let toastTimer = null;
   function showToast(msg){
-    msg = "Demo · " + msg;
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
@@ -1172,7 +944,7 @@ footer.credit{color:#627a78;font-size:10px}
   const sheetCloseBtn = document.getElementById('sheetCloseBtn');
 
   function openSheet(title, html, onMount){
-    sheetTitle.textContent = title + ' · demo';
+    sheetTitle.textContent = title;
     sheetBody.innerHTML = html;
     sheetOverlay.classList.add('open');
     document.body.classList.add('sheet-locked');
@@ -1206,10 +978,10 @@ footer.credit{color:#627a78;font-size:10px}
   }
 
   function cardNumberMasked(num){
-    return 'DEMO · ' + num.slice(-4);
+    return '**** **** **** ' + num.slice(-4);
   }
   function cardNumberSpaced(num){
-    return num;
+    return num.replace(/(.{4})/g, '$1 ').trim();
   }
 
   function renderCards(){
@@ -1221,9 +993,9 @@ footer.credit{color:#627a78;font-size:10px}
         <div class="chip"></div>
         <div>
           <div class="number">${cardNumberMasked(c.number)}</div>
-          <div class="meta"><span>OEFENKAART</span><span>NIET BETAALBAAR</span></div>
+          <div class="meta"><span>EXP ${c.exp}</span><span>CVV •••</span></div>
         </div>
-        <div class="bottom-row"><span class="holder">${escapeHtml(c.holder)}</span><span class="visa-logo">DEMO</span></div>
+        <div class="bottom-row"><span class="holder">${escapeHtml(c.holder)}</span><span class="visa-logo">VISA</span></div>
       </button>
     `).join('') + `<button class="add-card-btn" id="addCardBtn">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#7C938F" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1249,7 +1021,7 @@ footer.credit{color:#627a78;font-size:10px}
   function addCard(){
     const types = ['teal','black','gold'];
     const type = types[state.cards.length % types.length];
-    const number = 'DEMO-KAART-' + String(uid()).slice(-6);
+    const number = String(Math.floor(4000000000000000 + Math.random()*900000000000000));
     const d = new Date(); d.setFullYear(d.getFullYear()+4);
     const exp = String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getFullYear()).slice(-2);
     state.cards.push({id: uid(), type, number, holder: state.profile.name, exp, frozen:false, limit:3000});
@@ -1275,7 +1047,7 @@ footer.credit{color:#627a78;font-size:10px}
   }
   function dateShort(ts){
     const d = new Date(ts);
-    return d.getDate() + ' ' + monthNames[d.getMonth()].slice(0,3);
+    return monthNames[d.getMonth()].slice(0,3) + ' ' + d.getDate();
   }
   function timeShort(ts){
     const d = new Date(ts);
@@ -1319,12 +1091,12 @@ footer.credit{color:#627a78;font-size:10px}
             ${iconHtml(it)}
             <div>
               <div class="tx-name">${escapeHtml(it.name)}</div>
-              <div class="tx-sub">Demo · ${dateShort(it.ts)} · ${timeShort(it.ts)}</div>
+              <div class="tx-sub">${dateShort(it.ts)} · ${timeShort(it.ts)}</div>
             </div>
           </div>
           <div class="tx-right">
             <div class="tx-amt ${it.amt>0 ? 'pos' : ''}">${fmt(it.amt)}</div>
-            <div class="tx-cat">${it.demoTransfer ? demoStatus(it) : escapeHtml(it.cat)}</div>
+            <div class="tx-cat">${escapeHtml(it.cat)}</div>
           </div>
         </button>
       `).join('')}
@@ -1345,9 +1117,8 @@ footer.credit{color:#627a78;font-size:10px}
       </div>
       <div class="list-row"><div class="list-title">Categorie</div><div class="list-sub" style="text-align:right">${escapeHtml(it.cat)}</div></div>
       <div class="list-row"><div class="list-title">Datum</div><div class="list-sub" style="text-align:right">${dateShort(it.ts)} · ${timeShort(it.ts)}</div></div>
-      <div class="list-row"><div class="list-title">Status</div><div class="list-sub" style="text-align:right;color:var(--teal-green);font-weight:700;">${it.demoTransfer ? demoStatus(it) : "Demo verwerkt"}</div></div>
-      ${it.demoTransfer ? `<div class="list-row"><div class="list-title">Oefenontvanger</div><div class="list-sub">${escapeHtml(it.recipientId)}</div></div><div class="list-row"><div class="list-title">Simulatietijd</div><div class="list-sub">2 uur (alleen demo)</div></div>` : ''}
-      <div class="list-row"><div class="list-title">Demoreferentie</div><div class="list-sub" style="text-align:right">DEMO-${it.id}</div></div>
+      <div class="list-row"><div class="list-title">Status</div><div class="list-sub" style="text-align:right;color:var(--teal-green);font-weight:700;">Voltooid</div></div>
+      <div class="list-row"><div class="list-title">Referentie</div><div class="list-sub" style="text-align:right">ZTX-${it.id}</div></div>
       <button class="btn-secondary" id="txDoneBtn">Sluiten</button>
     `;
     openSheet('Transactiedetails', html, body => {
@@ -1369,7 +1140,7 @@ footer.credit{color:#627a78;font-size:10px}
               ${iconHtml(it)}
               <div>
                 <div class="list-title">${escapeHtml(it.name)}</div>
-                <div class="list-sub">Demo · ${dateShort(it.ts)} · ${timeShort(it.ts)}</div>
+                <div class="list-sub">${dateShort(it.ts)} · ${timeShort(it.ts)}</div>
               </div>
             </div>
             <div class="tx-amt ${it.amt>0?'pos':''}">${fmt(it.amt)}</div>
@@ -1496,7 +1267,7 @@ footer.credit{color:#627a78;font-size:10px}
       document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const isIncome = btn.dataset.seg === 'income';
-      segSlider.classList.toggle('income', !isIncome);
+      segSlider.classList.toggle('income', isIncome);
       currentSeg = isIncome ? 'income' : 'expense';
       renderTx();
     });
@@ -1521,7 +1292,7 @@ footer.credit{color:#627a78;font-size:10px}
   }
   function addNotification(title, msg){
     state.notifSeq += 1;
-    state.notifications.unshift({id: state.notifSeq, title:'Demo · '+title, msg, time: Date.now(), read:false});
+    state.notifications.unshift({id: state.notifSeq, title, msg, time: Date.now(), read:false});
   }
   function refreshHome(){
     renderBalance();
@@ -1546,9 +1317,9 @@ footer.credit{color:#627a78;font-size:10px}
       <div class="field">
         <label>Bron</label>
         <select id="topupSource">
-          <option>Fictieve oefenrekening</option>
-          <option>Demo-inleg</option>
-          <option>Fictieve oefenkaart</option>
+          <option>Externe bankrekening ••1234</option>
+          <option>iDEAL</option>
+          <option>Creditcard ••8290</option>
         </select>
       </div>
       <button class="btn-primary" id="topupConfirm">Opwaarderen</button>
@@ -1614,83 +1385,44 @@ footer.credit{color:#627a78;font-size:10px}
   }
 
   /* ---------------- Transfer ---------------- */
-  const demoRecipients = [
-    {id:'ZEN-DEMO-101', name:'Oefenontvanger A'},
-    {id:'ZEN-DEMO-102', name:'Oefenontvanger B'},
-    {id:'ZEN-DEMO-103', name:'Oefenontvanger C'}
-  ];
-  const DEMO_PROCESS_MS = 2 * 60 * 60 * 1000;
-  function demoStatus(tx){
-    return Date.now() >= tx.demoReadyAt ? 'Demo afgerond' : 'Demo in verwerking';
-  }
   function openTransfer(){
     const html = `
-      <div class="transfer-intro">
-        <span class="transfer-kicker">Overboeken oefenen</span>
-        <div class="transfer-account">Van: Zentra oefenrekening</div>
-        <strong>${fmt(state.balance)}</strong>
-        <span class="transfer-kicker">Beschikbaar oefensaldo</span>
+      <div class="field">
+        <label>Naam ontvanger</label>
+        <input type="text" id="trName" placeholder="Bijv. Sanne de Vries">
       </div>
-      <div class="field"><label for="trRecipient">Fictieve ontvanger</label>
-        <select id="trRecipient">${demoRecipients.map(r => `<option value="${r.id}">${r.name} · ${r.id}</option>`).join('')}</select>
+      <div class="field">
+        <label>IBAN</label>
+        <input type="text" id="trIban" placeholder="NL00 BANK 0000 0000 00">
       </div>
       <div class="field" id="trAmtField">
-        <label for="trAmt">Oefenbedrag (€)</label>
-        <input type="text" id="trAmt" placeholder="0,00" inputmode="decimal" autocomplete="off">
-        <div class="err">Onvoldoende oefensaldo</div>
+        <label>Bedrag</label>
+        <input type="number" id="trAmt" placeholder="0,00" min="0.01" step="0.01" inputmode="decimal">
+        <div class="err">Onvoldoende saldo</div>
       </div>
-      <div class="field"><label for="trNote">Oefenomschrijving</label>
-        <select id="trNote"><option value="Oefenoverboeking">Oefenoverboeking</option><option value="Voorbeeldfactuur">Voorbeeldfactuur</option><option value="Oefenbetaling">Oefenbetaling</option></select>
+      <div class="field">
+        <label>Omschrijving (optioneel)</label>
+        <textarea id="trNote" placeholder="Waarvoor is deze overschrijving?"></textarea>
       </div>
-      <button class="btn-primary" id="trConfirm">Demo-overboeking controleren</button>
+      <div class="hint" style="margin:-8px 0 14px;">Beschikbaar: ${fmt(state.balance)}</div>
+      <button class="btn-primary" id="trConfirm">Overschrijven</button>
     `;
-    openSheet('Overboeken', html, body => {
+    openSheet('Overschrijven', html, body => {
       body.querySelector('#trConfirm').addEventListener('click', () => {
-        const recipient = demoRecipients.find(r => r.id === body.querySelector('#trRecipient').value);
-        const input = body.querySelector('#trAmt');
-        const raw = input.value.trim().replace(',','.');
-        if(!recipient || !/^\d+(?:\.\d{1,2})?$/.test(raw)){
-          showToast('Vul een geldig oefenbedrag in'); input.focus(); return;
-        }
-        const cents = Math.round(Number(raw)*100);
-        if(!Number.isSafeInteger(cents) || cents<=0){ showToast('Vul een geldig oefenbedrag in'); return; }
-        if(cents > Math.round(state.balance*100)){
-          body.querySelector('#trAmtField').classList.add('invalid'); vibrate(80); return;
-        }
-        const amount = cents / 100;
-        const note = body.querySelector('#trNote').value;
-        openSheet('Controleer je oefenoverboeking', `
-          <div class="transfer-intro"><span class="transfer-kicker">DEMO · Oefenbedrag</span><strong>${fmt(amount)}</strong></div>
-          <div class="list-row"><div class="list-title">Oefenontvanger</div><div class="list-sub">${recipient.name}</div></div>
-          <div class="list-row"><div class="list-title">Demo-ID</div><div class="list-sub">${recipient.id}</div></div>
-          <div class="list-row"><div class="list-title">Omschrijving</div><div class="list-sub">${note}</div></div>
-          <div class="list-row"><div class="list-title">Gesimuleerde verwerking</div><div class="list-sub">2 uur</div></div>
-          <button type="button" class="btn-primary" id="trRun">Simulatie uitvoeren</button>
-          <button type="button" class="btn-secondary" id="trBack">Terug</button>
-        `, confirm => {
-          confirm.querySelector('#trBack').addEventListener('click', openTransfer);
-          confirm.querySelector('#trRun').addEventListener('click', e => {
-            e.currentTarget.disabled = true;
-            if(cents > Math.round(state.balance*100)){ showToast('Onvoldoende oefensaldo'); openTransfer(); return; }
-            state.balance = (Math.round(state.balance*100) - cents)/100;
-            addTransaction({type:'expense', name:'Demo naar '+recipient.name, cat:note, group:'Overig', amt:-amount, ic:'D', bg:'linear-gradient(135deg,#83c9b2,#256e65)', demoTransfer:true, recipientId:recipient.id, demoReadyAt:Date.now()+DEMO_PROCESS_MS});
-            addNotification('Demo uitgevoerd', 'Een oefenoverboeking is lokaal bijgewerkt. Geen geld verstuurd.');
-            saveState(); currentSeg='expense';
-            document.querySelectorAll('.seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.seg==='expense'));
-            document.getElementById('segSlider').classList.add('income');
-            refreshHome(); vibrate(40);
-            openSheet('Simulatie afgerond', `
-              <div class="demo-success">
-                <div class="demo-check" aria-hidden="true">✓</div>
-                <h3>Demo-overboeking gelukt</h3>
-                <p>De oefentransactie is toegevoegd aan je overzicht. Er is geen geld verstuurd.</p>
-                <div class="demo-timing">Gesimuleerde verwerkingstijd: <strong>2 uur</strong></div>
-                <p>De demostatus verandert automatisch naar afgerond nadat de simulatietijd voorbij is.</p>
-              </div>
-              <button type="button" class="btn-primary" id="trDone">Naar overzicht</button>
-            `, done=>done.querySelector('#trDone').addEventListener('click', closeSheet));
-          });
-        });
+        const name = body.querySelector('#trName').value.trim();
+        const iban = body.querySelector('#trIban').value.trim();
+        const amtField = body.querySelector('#trAmtField');
+        const v = parseFloat(body.querySelector('#trAmt').value);
+        if(!name){ body.querySelector('#trName').focus(); showToast('Vul een naam in'); return; }
+        if(!v || v <= 0){ body.querySelector('#trAmt').focus(); showToast('Vul een geldig bedrag in'); return; }
+        if(v > state.balance){ amtField.classList.add('invalid'); vibrate(80); return; }
+        amtField.classList.remove('invalid');
+        state.balance -= v;
+        const note = body.querySelector('#trNote').value.trim();
+        addTransaction({type:'expense', name:'Overschrijving naar ' + name, cat: note || (iban || 'Overschrijving'), group:'Overig', amt: -v, ic: name.charAt(0).toUpperCase(), bg:'linear-gradient(135deg,#48AAA3,#00725E)'});
+        addNotification('Overschrijving verstuurd', fmt(v) + ' naar ' + name);
+        saveState(); refreshHome(); closeSheet(); vibrate(40);
+        showToast('Overschrijving van €' + v.toFixed(2).replace('.',',') + ' gelukt');
       });
     });
   }
@@ -1738,11 +1470,11 @@ footer.credit{color:#627a78;font-size:10px}
   function openAccount(){
     const html = `
       <div class="list-row">
-        <div class="list-left"><div class="list-icon">${icon('bank',{size:18})}</div><div><div class="list-title">Demo-rekening-ID</div><div class="list-sub">${state.iban}</div></div></div>
+        <div class="list-left"><div class="list-icon">${icon('bank',{size:18})}</div><div><div class="list-title">IBAN</div><div class="list-sub">${state.iban}</div></div></div>
         <button class="chip" id="copyIban">Kopieer</button>
       </div>
       <div class="list-row">
-        <div class="list-left"><div class="list-icon">${icon('hash',{size:18})}</div><div><div class="list-title">Geldigheid</div><div class="list-sub">${state.bic}</div></div></div>
+        <div class="list-left"><div class="list-icon">${icon('hash',{size:18})}</div><div><div class="list-title">BIC / SWIFT</div><div class="list-sub">${state.bic}</div></div></div>
         <button class="chip" id="copyBic">Kopieer</button>
       </div>
       <div class="field" style="margin-top:14px;">
@@ -1754,7 +1486,7 @@ footer.credit{color:#627a78;font-size:10px}
       <button class="btn-primary" id="accSave">Wijzigingen opslaan</button>
     `;
     openSheet('Rekeninggegevens', html, body => {
-      body.querySelector('#copyIban').addEventListener('click', () => copyText(state.iban, 'Demo-rekening-ID gekopieerd'));
+      body.querySelector('#copyIban').addEventListener('click', () => copyText(state.iban, 'IBAN gekopieerd'));
       body.querySelector('#copyBic').addEventListener('click', () => copyText(state.bic, 'BIC gekopieerd'));
       body.querySelector('#accSave').addEventListener('click', () => {
         const v = body.querySelector('#accHolder').value.trim();
@@ -1773,16 +1505,16 @@ footer.credit{color:#627a78;font-size:10px}
   /* ---------------- Protection ---------------- */
   function openProtection(){
     const items = [
-      {key:'reis', t:'Reisverzekering', s:'Voorbeeldinstelling · geen verzekering'},
-      {key:'aankoop', t:'Aankoopbescherming', s:'Voorbeeldinstelling · geen verzekering'},
-      {key:'fraude', t:'Fraudedekking', s:'Voorbeeldinstelling · geen dekking'}
+      {key:'reis', t:'Reisverzekering', s:'Dekking wereldwijd voor medische kosten en bagage'},
+      {key:'aankoop', t:'Aankoopbescherming', s:'30 dagen bescherming tegen diefstal of schade'},
+      {key:'fraude', t:'Fraudedekking', s:'Volledige terugbetaling bij ongeautoriseerde transacties'}
     ];
     const html = items.map(it => `
       <div class="toggle-row">
         <div class="txt"><div class="t">${it.t}</div><div class="s">${it.s}</div></div>
         <button class="toggle ${state.protections[it.key]?'on':''}" data-k="${it.key}"><span class="knob"></span></button>
       </div>
-    `).join('') + '<div class="hint" style="margin-top:14px;">Dit zijn uitsluitend oefeninstellingen, zonder verzekering of dekking.</div>';
+    `).join('') + '<div class="hint" style="margin-top:14px;">Actieve bescherming is gratis inbegrepen bij je Zentra-account.</div>';
     openSheet('Bescherming', html, body => {
       body.querySelectorAll('[data-k]').forEach(btn => {
         btn.addEventListener('click', function(){
@@ -1837,11 +1569,11 @@ footer.credit{color:#627a78;font-size:10px}
     });
   }
 
-  /* ---------------- Oefenpas ---------------- */
-  function openOefenpas(){
+  /* ---------------- Flazz ---------------- */
+  function openFlazz(){
     const build = () => `
       <div class="card-visual-mini" style="background:linear-gradient(135deg,#FF9900,#C96A00);">
-        <div class="brand" style="font-weight:800;">Oefenpas · demosaldo</div>
+        <div class="brand" style="font-weight:800;">Flazz e-money</div>
         <div class="n">${fmt(state.flazzBalance)}</div>
       </div>
       <div class="chip-row" id="flazzChips">
@@ -1852,9 +1584,9 @@ footer.credit{color:#627a78;font-size:10px}
         <input type="number" id="flazzAmt" placeholder="0,00" min="1" step="1" inputmode="decimal">
       </div>
       <div class="hint" style="margin:-8px 0 14px;">Vanaf je saldo: ${fmt(state.balance)}</div>
-      <button class="btn-primary" id="flazzConfirm">Oefenpas opwaarderen</button>
+      <button class="btn-primary" id="flazzConfirm">Flazz opwaarderen</button>
     `;
-    openSheet('Oefenpas', build(), body => {
+    openSheet('Flazz', build(), body => {
       body.querySelectorAll('#flazzChips .chip').forEach(chip => {
         chip.addEventListener('click', () => {
           body.querySelectorAll('#flazzChips .chip').forEach(c => c.classList.remove('active'));
@@ -1868,26 +1600,26 @@ footer.credit{color:#627a78;font-size:10px}
         if(v > state.balance){ showToast('Onvoldoende saldo'); vibrate(80); return; }
         state.balance -= v;
         state.flazzBalance += v;
-        addTransaction({type:'expense', name:'Oefenpas opwaarderen', cat:'Demo opwaardering', group:'Overig', amt:-v, ic:'F', bg:'linear-gradient(135deg,#FF9900,#C96A00)'});
+        addTransaction({type:'expense', name:'Flazz opwaarderen', cat:'E-money top-up', group:'Overig', amt:-v, ic:'F', bg:'linear-gradient(135deg,#FF9900,#C96A00)'});
         saveState(); refreshHome();
-        openOefenpas();
-        showToast('Oefenpas opgewaardeerd met €' + v.toFixed(2).replace('.',','));
+        openFlazz();
+        showToast('Flazz opgewaardeerd met €' + v.toFixed(2).replace('.',','));
       });
     });
   }
 
-  /* ---------------- Overzichten ---------------- */
+  /* ---------------- E-Statement ---------------- */
   function openEStatement(){
     const months = [];
     const base = new Date();
     for(let i=0;i<6;i++){ months.push(monthOffset(base, -i)); }
     const html = months.map((m,i) => `
       <div class="list-row">
-        <div class="list-left"><div class="list-icon">${icon('document',{size:18})}</div><div><div class="list-title" style="text-transform:capitalize;">${monthNames[m.getMonth()]} ${m.getFullYear()}</div><div class="list-sub">Oefenoverzicht (tekstbestand)</div></div></div>
+        <div class="list-left"><div class="list-icon">${icon('document',{size:18})}</div><div><div class="list-title" style="text-transform:capitalize;">${monthNames[m.getMonth()]} ${m.getFullYear()}</div><div class="list-sub">Rekeningoverzicht PDF</div></div></div>
         <button class="chip" data-m="${i}">Download</button>
       </div>
     `).join('');
-    openSheet('Overzichten', html, body => {
+    openSheet('E-Statement', html, body => {
       body.querySelectorAll('[data-m]').forEach(btn => {
         btn.addEventListener('click', () => {
           const m = months[parseInt(btn.dataset.m,10)];
@@ -1900,15 +1632,15 @@ footer.credit{color:#627a78;font-size:10px}
     const y = m.getFullYear(), mo = m.getMonth();
     const items = state.transactions.filter(t => { const d = new Date(t.ts); return d.getFullYear()===y && d.getMonth()===mo; })
       .sort((a,b) => a.ts - b.ts);
-    let text = 'ZENTRA STUDIO — DEMO-OVERZICHT (GEEN BANKDOCUMENT)\n';
+    let text = 'ZENTRA — REKENINGOVERZICHT\n';
     text += monthNames[mo].toUpperCase() + ' ' + y + '\n';
     text += 'Rekeninghouder: ' + state.profile.name + '\n';
-    text += 'Demo-rekening-ID: ' + state.iban + '\n';
+    text += 'IBAN: ' + state.iban + '\n';
     text += '----------------------------------------\n';
     if(items.length === 0){ text += 'Geen transacties deze maand.\n'; }
     items.forEach(it => {
       const d = new Date(it.ts);
-      text += 'DEMO  ' + d.toLocaleDateString('nl-NL') + '  ' + it.name.padEnd(30,' ').slice(0,30) + '  ' + fmt(it.amt) + '\n';
+      text += d.toLocaleDateString('nl-NL') + '  ' + it.name.padEnd(30,' ').slice(0,30) + '  ' + fmt(it.amt) + '\n';
     });
     text += '----------------------------------------\n';
     const total = items.reduce((s,x) => s+x.amt, 0);
@@ -1917,12 +1649,12 @@ footer.credit{color:#627a78;font-size:10px}
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'zentra-DEMO-overzicht-' + y + '-' + String(mo+1).padStart(2,'0') + '.txt';
+    a.download = 'zentra-statement-' + y + '-' + String(mo+1).padStart(2,'0') + '.txt';
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    showToast('Demo-overzicht gedownload');
+    showToast('Statement gedownload');
   }
 
   /* ---------------- All menu ---------------- */
@@ -1932,7 +1664,7 @@ footer.credit{color:#627a78;font-size:10px}
       {ic:'euro', t:'Leningen', s:'Bekijk leenopties en voorwaarden', fn: openLoans},
       {ic:'headset', t:'Support', s:'Chat met ons of bekijk veelgestelde vragen', fn: openSupport},
       {ic:'sliders', t:'Instellingen', s:'Beveiliging, meldingen en voorkeuren', fn: openProfile},
-      {ic:'gift', t:'Vrienden uitnodigen', s:'Voorbeeld van een uitnodigfunctie', fn: openReferral},
+      {ic:'gift', t:'Vrienden uitnodigen', s:'Ontvang €10 per aanmelding', fn: openReferral},
       {ic:'logout', t:'Uitloggen', s:'Terug naar het vergrendelscherm', fn: doLogout}
     ];
     const html = rows.map((r,i) => `
@@ -1952,8 +1684,8 @@ footer.credit{color:#627a78;font-size:10px}
   function openLoans(){
     const html = `
       <div class="stat-box" style="margin-bottom:18px;"><div class="v">€0,00</div><div class="l">Openstaande lening</div></div>
-      <div class="list-row"><div class="list-title">Persoonlijke lening</div><div class="list-sub">Voorbeeld product · niet beschikbaar</div></div>
-      <div class="list-row"><div class="list-title">Doorlopend krediet</div><div class="list-sub">Voorbeeld product · niet beschikbaar</div></div>
+      <div class="list-row"><div class="list-title">Persoonlijke lening</div><div class="list-sub">Tot €25.000 · vanaf 4,9%</div></div>
+      <div class="list-row"><div class="list-title">Doorlopend krediet</div><div class="list-sub">Tot €10.000 · flexibel opnemen</div></div>
       <div class="list-row"><div class="list-title">Hypotheek oriëntatie</div><div class="list-sub">Bereken je maximale hypotheek</div></div>
       <button class="btn-primary" id="loanClose">Sluiten</button>
     `;
@@ -1961,9 +1693,9 @@ footer.credit{color:#627a78;font-size:10px}
   }
   function openSupport(){
     const html = `
-      <div class="menu-row"><div class="ic">${icon('chat',{size:18})}</div><div class="txt"><div class="t">Live chat</div><div class="s">Voorbeeld van een hulpfunctie</div></div></div>
-      <div class="menu-row"><div class="ic">${icon('phone',{size:18})}</div><div class="txt"><div class="t">Bel ons</div><div class="s">Geen echte telefoonlijn</div></div></div>
-      <div class="menu-row"><div class="ic">${icon('mail',{size:18})}</div><div class="txt"><div class="t">E-mail</div><div class="s">support@example.invalid</div></div></div>
+      <div class="menu-row"><div class="ic">${icon('chat',{size:18})}</div><div class="txt"><div class="t">Live chat</div><div class="s">Gemiddelde reactietijd: 2 min</div></div></div>
+      <div class="menu-row"><div class="ic">${icon('phone',{size:18})}</div><div class="txt"><div class="t">Bel ons</div><div class="s">0800 - 1234 (gratis)</div></div></div>
+      <div class="menu-row"><div class="ic">${icon('mail',{size:18})}</div><div class="txt"><div class="t">E-mail</div><div class="s">support@zentra.nl</div></div></div>
       <div class="list-row" style="margin-top:10px;"><div class="list-title">Hoe bevries ik mijn kaart?</div></div>
       <div class="list-row"><div class="list-title">Hoe wijzig ik mijn pincode?</div></div>
       <div class="list-row"><div class="list-title">Wat zijn de dagelijkse limieten?</div></div>
@@ -1977,7 +1709,7 @@ footer.credit{color:#627a78;font-size:10px}
       <div class="center-col">
         <div class="big-ic">${icon('gift',{size:26})}</div>
         <div style="font-weight:800;font-size:16px;">Nodig vrienden uit</div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Oefen hoe een uitnodigfunctie werkt. Er wordt geen beloning uitgekeerd.</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Jij en je vriend ontvangen elk €10 zodra ze zich aanmelden</div>
       </div>
       <div class="list-row"><div class="list-title">Jouw code</div><div class="list-sub" style="font-weight:800;">${code}</div></div>
       <button class="btn-primary" id="refCopy">Kopieer code</button>
@@ -2014,12 +1746,12 @@ footer.credit{color:#627a78;font-size:10px}
         <div class="chip"></div>
         <div>
           <div class="number">${revealed ? cardNumberSpaced(c.number) : cardNumberMasked(c.number)}</div>
-          <div class="meta"><span>OEFENKAART</span><span>NIET BETAALBAAR</span></div>
+          <div class="meta"><span>EXP ${c.exp}</span><span>CVV ${revealed ? '482' : '•••'}</span></div>
         </div>
-        <div class="bottom-row"><span class="holder">${escapeHtml(c.holder)}</span><span class="visa-logo">DEMO</span></div>
+        <div class="bottom-row"><span class="holder">${escapeHtml(c.holder)}</span><span class="visa-logo">VISA</span></div>
       </div>
-      <button class="btn-secondary" id="revealBtn">${revealed ? 'Verberg demo-ID' : 'Toon demo-ID'}</button>
-      <button class="btn-secondary" id="copyNumBtn">Kopieer demo-ID</button>
+      <button class="btn-secondary" id="revealBtn">${revealed ? 'Verberg kaartnummer' : 'Toon volledig kaartnummer'}</button>
+      <button class="btn-secondary" id="copyNumBtn">Kopieer kaartnummer</button>
       <div class="toggle-row" style="margin-top:10px;">
         <div class="txt"><div class="t">Kaart bevriezen</div><div class="s">Blokkeer direct alle betalingen</div></div>
         <button class="toggle ${c.frozen?'on':''}" id="freezeToggle"><span class="knob"></span></button>
@@ -2081,20 +1813,30 @@ footer.credit{color:#627a78;font-size:10px}
     const html = `
       <div class="center-col">
         <div class="avatar" style="width:64px;height:64px;font-size:20px;margin-bottom:10px;">
-          <span class="avatar-initials">KL</span>
+          <img src="profiel.jpg" alt="" onerror="this.remove();">
         </div>
         <div style="font-weight:800;font-size:16px;">${escapeHtml(state.profile.name)}</div>
         <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(state.profile.email)}</div>
       </div>
       <button class="menu-row" id="mEdit"><div class="ic">${icon('user',{size:19})}</div><div class="txt"><div class="t">Persoonlijke gegevens</div><div class="s">Naam en e-mailadres</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="menu-row" id="mPin"><div class="ic">${icon('lock',{size:19})}</div><div class="txt"><div class="t">Demo-pincode</div><div class="s">Vaste toegangscode voor deze demo</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="menu-row" id="mAbout"><div class="ic">${icon('info',{size:19})}</div><div class="txt"><div class="t">Over Zentra</div><div class="s">Versie 3.1 · oefenomgeving</div></div></button>
+      <button class="menu-row" id="mPin"><div class="ic">${icon('lock',{size:19})}</div><div class="txt"><div class="t">Wijzig pincode</div><div class="s">Update je 4-cijferige pincode</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#002220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="toggle-row">
+        <div class="txt"><div class="t">Ontgrendelen met Face ID</div><div class="s">Snel inloggen zonder pincode</div></div>
+        <button class="toggle ${state.settings.faceId?'on':''}" id="faceToggle"><span class="knob"></span></button>
+      </div>
+      <button class="menu-row" id="mAbout"><div class="ic">${icon('info',{size:19})}</div><div class="txt"><div class="t">Over Zentra</div><div class="s">Versie 2.0.0</div></div></button>
       <button class="btn-secondary btn-danger" id="mLogout" style="margin-top:16px;">Uitloggen</button>
     `;
     openSheet('Profiel', html, body => {
       body.querySelector('#mEdit').addEventListener('click', openEditProfile);
-      body.querySelector('#mPin').addEventListener('click', () => showToast('De demo-pincode is 9520'));
-      body.querySelector('#mAbout').addEventListener('click', () => showToast('Zentra 3.1 — oefenomgeving'));
+      body.querySelector('#mPin').addEventListener('click', openChangePin);
+      body.querySelector('#faceToggle').addEventListener('click', function(){
+        state.settings.faceId = !state.settings.faceId;
+        this.classList.toggle('on', state.settings.faceId);
+        saveState(); renderFaceIdBtn();
+        showToast('Face ID ' + (state.settings.faceId ? 'ingeschakeld' : 'uitgeschakeld'));
+      });
+      body.querySelector('#mAbout').addEventListener('click', () => showToast('Zentra v2.0.0 — mobile dashboard'));
       body.querySelector('#mLogout').addEventListener('click', doLogout);
     });
   }
@@ -2124,7 +1866,7 @@ footer.credit{color:#627a78;font-size:10px}
       <div class="field" id="pinConfirmField"><label>Bevestig nieuwe pincode</label><input type="password" id="pinConfirm" maxlength="4" inputmode="numeric" placeholder="••••"><div class="err">Pincodes komen niet overeen</div></div>
       <button class="btn-primary" id="pinSave">Pincode wijzigen</button>
     `;
-    openSheet('Demo-pincode', html, body => {
+    openSheet('Wijzig pincode', html, body => {
       body.querySelector('#pinSave').addEventListener('click', () => {
         const oldV = body.querySelector('#pinOld').value;
         const newV = body.querySelector('#pinNew').value;
@@ -2132,7 +1874,7 @@ footer.credit{color:#627a78;font-size:10px}
         if(oldV !== state.pin){ showToast('Huidige pincode is onjuist'); return; }
         if(!/^\d{4}$/.test(newV)){ showToast('Nieuwe pincode moet 4 cijfers zijn'); return; }
         if(newV !== confV){ body.querySelector('#pinConfirmField').classList.add('invalid'); return; }
-        showToast('De vaste demo-pincode blijft 9520'); return;
+        state.pin = newV; saveState();
         showToast('Pincode succesvol gewijzigd'); closeSheet();
       });
     });
@@ -2141,7 +1883,12 @@ footer.credit{color:#627a78;font-size:10px}
   /* ---------------- Logout ---------------- */
   function doLogout(){
     closeSheet();
-    window.zentraLock.lock();
+    document.body.classList.add('locked');
+    lockScreen.classList.remove('unlocked');
+    lockScreen.style.display = 'flex';
+    entered = '';
+    updateDots();
+    resetFaceId();
   }
 
   /* ---------------- Quick action dispatch ---------------- */
@@ -2151,7 +1898,7 @@ footer.credit{color:#627a78;font-size:10px}
     account: openAccount,
     protection: openProtection,
     invest: openInvest,
-    flazz: openOefenpas,
+    flazz: openFlazz,
     estatement: openEStatement,
     allmenu: openAllMenu
   };
@@ -2182,9 +1929,80 @@ footer.credit{color:#627a78;font-size:10px}
     if(nav === 'home') document.querySelector('[data-nav="home"]').classList.add('active');
   });
 
-  function renderFaceIdBtn(){
-    document.getElementById('faceIdBtn').style.display = 'none';
+  /* ---------------- PIN lock screen ---------------- */
+  const lockScreen = document.getElementById('lockScreen');
+  const pinDotsEl = document.getElementById('pinDots');
+  const pinDots = document.querySelectorAll('.pin-dot');
+  const lockError = document.getElementById('lockError');
+  const numpad = document.getElementById('numpadLock');
+  const faceIdBtn = document.getElementById('faceIdBtn');
+  let entered = '';
+
+  function updateDots(){
+    pinDots.forEach((d, i) => d.classList.toggle('filled', i < entered.length));
   }
+  function wrongPin(){
+    lockError.classList.add('show');
+    pinDots.forEach(d => d.classList.add('err'));
+    pinDotsEl.classList.add('shake');
+    vibrate(120);
+    setTimeout(() => {
+      entered = '';
+      updateDots();
+      pinDots.forEach(d => d.classList.remove('err'));
+      pinDotsEl.classList.remove('shake');
+    }, 420);
+  }
+  function unlock(){
+    lockScreen.classList.add('unlocked');
+    document.body.classList.remove('locked');
+    setTimeout(() => { lockScreen.style.display = 'none'; }, 500);
+  }
+  numpad.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if(!btn || !btn.dataset.key) return;
+    lockError.classList.remove('show');
+    const key = btn.dataset.key;
+    if(key === 'back'){
+      entered = entered.slice(0, -1);
+      updateDots();
+      return;
+    }
+    if(entered.length >= 4) return;
+    entered += key;
+    updateDots();
+    if(entered.length === 4){
+      setTimeout(() => {
+        if(entered === state.pin) unlock();
+        else wrongPin();
+      }, 150);
+    }
+  });
+  function renderFaceIdBtn(){
+    faceIdBtn.style.display = state.settings.faceId ? 'flex' : 'none';
+  }
+  const faceIdCircle = document.getElementById('faceIdCircle');
+  const faceIdLabel = faceIdBtn.querySelector('.faceid-label');
+  const FACEID_ICON = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2M9 10v2M15 10v2M8 16s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function resetFaceId(){
+    faceIdCircle.classList.remove('scanning', 'success');
+    faceIdCircle.innerHTML = FACEID_ICON;
+    faceIdLabel.textContent = 'Ontgrendel met Face ID';
+  }
+  faceIdBtn.addEventListener('click', () => {
+    if(faceIdCircle.classList.contains('scanning') || faceIdCircle.classList.contains('success')) return;
+    faceIdCircle.classList.add('scanning');
+    faceIdLabel.textContent = 'Herkennen…';
+    vibrate(20);
+    setTimeout(() => {
+      faceIdCircle.classList.remove('scanning');
+      faceIdCircle.classList.add('success');
+      faceIdCircle.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      faceIdLabel.textContent = 'Herkend';
+      vibrate(30);
+      setTimeout(unlock, 380);
+    }, 700);
+  });
 
   /* ---------------- Lock screen live clock ---------------- */
   function updateLockClock(){
@@ -2208,7 +2026,6 @@ footer.credit{color:#627a78;font-size:10px}
     renderTx();
     renderAnalytics();
     renderFaceIdBtn();
-    setInterval(renderTx, 60000);
   }
   init();
 
